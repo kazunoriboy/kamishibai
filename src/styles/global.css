@@ -49,7 +49,7 @@ h1,
 h2,
 h3,
 p {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -340,9 +340,36 @@ main {
   background: var(--bg-subtle);
 }
 
+.diagram-caption {
+  min-height: 4.4em;
+  margin: 0 0 0.65rem;
+}
+
+.diagram-headline,
+.diagram-subline {
+  margin: 0;
+}
+
+.diagram-headline {
+  font-weight: 700;
+}
+
+.diagram-subline {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.stage,
+.diagram-scroll,
+.table-wrap,
+.frame-row {
+  max-width: 100%;
+}
+
 .stage {
   border: 1px solid var(--border);
   background: var(--bg-subtle);
+  overflow-x: auto;
 }
 
 .diagram-scroll {
@@ -527,6 +554,11 @@ kbd {
   margin-top: 1.75rem;
 }
 
+.state-grid > *,
+.stack > * {
+  min-width: 0;
+}
+
 @media (min-width: 900px) {
   .state-grid {
     grid-template-columns: 1fr 1fr;
@@ -583,6 +615,7 @@ kbd {
 
 .table-wrap {
   overflow-x: auto;
+  max-width: 100%;
 }
 
 .table {

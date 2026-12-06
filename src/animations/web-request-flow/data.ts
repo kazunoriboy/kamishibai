@@ -590,33 +590,53 @@ export function nodeOf(id: string): NodeDef {
   return node;
 }
 
+export function boundaryToward(fromId: string, toId: string): { x: number; y: number } {
+  const from = nodeOf(fromId);
+  const to = nodeOf(toId);
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const ax = Math.abs(dx);
+  const ay = Math.abs(dy);
+  const kx = ax === 0 ? Number.POSITIVE_INFINITY : from.w / 2 / ax;
+  const ky = ay === 0 ? Number.POSITIVE_INFINITY : from.h / 2 / ay;
+  const k = Math.min(kx, ky);
+  return { x: from.x + dx * k, y: from.y + dy * k };
+}
+
+export function linkSegments(ids: readonly string[]): readonly (readonly [{ x: number; y: number }, { x: number; y: number }])[] {
+  const segments: (readonly [{ x: number; y: number }, { x: number; y: number }])[] = [];
+  for (let i = 0; i < ids.length - 1; i++) {
+    const from = ids[i];
+    const to = ids[i + 1];
+    if (!from || !to) continue;
+    segments.push([boundaryToward(from, to), boundaryToward(to, from)]);
+  }
+  return segments;
+}
+
+export function pathFromIds(ids: readonly string[]): string {
+  return linkSegments(ids)
+    .map(([from, to]) => `M${from.x},${from.y} L${to.x},${to.y}`)
+    .join(" ");
+}
+
 export function pointAt(path: readonly string[], p: number): { x: number; y: number } {
-  const pts = path.map((id) => nodeOf(id));
-  const lens: number[] = [];
-  let total = 0;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i];
-    const b = pts[i + 1];
-    if (!a || !b) break;
-    const d = Math.hypot(b.x - a.x, b.y - a.y);
-    lens.push(d);
-    total += d;
-  }
-  let target = p * total;
-  for (let i = 0; i < lens.length; i++) {
-    const d = lens[i];
-    const a = pts[i];
-    const b = pts[i + 1];
-    if (d === undefined || !a || !b) break;
-    if (target <= d || i === lens.length - 1) {
-      const r = d === 0 ? 0 : Math.min(1, target / d);
-      return { x: a.x + (b.x - a.x) * r, y: a.y + (b.y - a.y) * r };
+  const segments = linkSegments(path);
+  const lens = segments.map(([from, to]) => Math.hypot(to.x - from.x, to.y - from.y));
+  const total = lens.reduce((sum, distance) => sum + distance, 0);
+  let target = Math.min(1, Math.max(0, p)) * total;
+  for (let i = 0; i < segments.length; i++) {
+    const distance = lens[i] ?? 0;
+    const segment = segments[i];
+    if (!segment) break;
+    const [from, to] = segment;
+    if (target <= distance || i === segments.length - 1) {
+      const ratio = distance === 0 ? 0 : Math.min(1, target / distance);
+      return { x: from.x + (to.x - from.x) * ratio, y: from.y + (to.y - from.y) * ratio };
     }
-    target -= d;
+    target -= distance;
   }
-  const first = pts[0];
-  if (!first) return { x: 0, y: 0 };
-  return { x: first.x, y: first.y };
+  return segments[0]?.[0] ?? { x: 0, y: 0 };
 }
 
 function validateContent(): void {

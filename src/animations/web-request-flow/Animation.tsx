@@ -3,7 +3,7 @@ import { Stepper } from "../../components/Stepper";
 import { useStepper } from "../../components/useStepper";
 import { Diagram } from "./Diagram";
 import { Reference, StepDetails } from "./Panels";
-import { FLOW_MS, STEPS, nodeOf, pointAt } from "./data";
+import { FLOW_MS, STEPS, pathFromIds, pointAt } from "./data";
 
 function baseAutoplayMs(step: number): number {
   const current = STEPS[step];
@@ -21,14 +21,7 @@ function viewAt(step: number, tick: number) {
   const local = total > 0 ? (elapsed - index * FLOW_MS) / FLOW_MS : 0;
   const progress = Math.min(1, local / 0.8);
   const flow = total > 0 ? current.flows[index] : undefined;
-  const pathD = flow
-    ? flow.path
-        .map((id, pathIndex) => {
-          const node = nodeOf(id);
-          return `${pathIndex === 0 ? "M" : "L"}${node.x},${node.y}`;
-        })
-        .join(" ")
-    : "";
+  const pathD = flow ? pathFromIds(flow.path) : "";
   return {
     current,
     index,
@@ -68,14 +61,12 @@ export default function Animation() {
       <noscript>
         <p className="noscript-note">コマの移動とパケットの動きには JavaScript が必要です。最初のコマと、下の早見表は表示されています。</p>
       </noscript>
+      <div className="diagram-caption">
+        <p className="diagram-headline">{view.headline}</p>
+        <p className="diagram-subline">{view.subline}</p>
+      </div>
       <div className="stage">
-        <Diagram
-          activeIds={view.activeIds}
-          pathD={view.pathD}
-          dot={view.dot}
-          headline={view.headline}
-          subline={view.subline}
-        />
+        <Diagram activeIds={view.activeIds} pathD={view.pathD} dot={view.dot} />
       </div>
       <p className="scroll-hint">図が画面に収まらないときは、横にスクロールできます。</p>
       <p className="legend">
