@@ -158,7 +158,13 @@ a {
 }
 
 .search-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 29;
   border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   background: var(--bg);
   padding: var(--space-3) 0 var(--space-4);
 }
@@ -168,11 +174,33 @@ a {
 }
 
 .search-panel .finder {
+  margin-block: 0;
+  margin-inline: auto;
+  gap: var(--space-2);
+}
+
+.search-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.search-panel .finder-hint {
   margin: 0;
 }
 
 .search-panel input[type="search"] {
+  width: min(100%, 36rem);
+  padding: var(--space-2) var(--space-3);
   font-size: 1rem;
+}
+
+.search-panel .cat-row {
+  flex-wrap: wrap;
+  overflow: visible;
+  padding-bottom: 0;
 }
 
 .filter-summary {
@@ -406,14 +434,14 @@ main {
 }
 
 .finder input[type="search"] {
-  width: 100%;
+  width: min(100%, 36rem);
   border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--bg);
   color: var(--text);
-  padding: 0.7rem 0.85rem;
+  padding: var(--space-2) var(--space-3);
   font: inherit;
-  font-size: 1.02rem;
+  font-size: 1rem;
 }
 
 .finder-hint {
@@ -722,12 +750,12 @@ html.is-filtering .cards {
 }
 
 .step-title {
-  min-height: 3.4em;
+  min-height: 1.6em;
   margin: 0.1rem 0 0.35rem;
 }
 
 .step-explain {
-  min-height: 5.4em;
+  min-height: 3.6em;
   margin: var(--space-2) 0 0;
   padding-left: var(--space-3);
   border-left: 3px solid var(--accent);
