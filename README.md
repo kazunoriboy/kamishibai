@@ -121,7 +121,7 @@ Node.js の版は `.node-version` と `.nvmrc` で 20 に固定しています�
 
 ### Google アナリティクス
 
-測定 ID は `src/lib/ga.ts` の `GA_MEASUREMENT_ID`（`G-N9BE3BKZ6T`）です。公開してよい値です。`PUBLIC_GA_MEASUREMENT_ID` をビルド時に置くと、その値で上書きします。
+測定 ID は `src/lib/ga.ts` の `GA_MEASUREMENT_ID`（`G-LFGHLVCLPP`）です。公開してよい値です。`PUBLIC_GA_MEASUREMENT_ID` をビルド時に置くと、その値で上書きします。
 
 タグを出すのは次のどちらかのときだけです。
 
