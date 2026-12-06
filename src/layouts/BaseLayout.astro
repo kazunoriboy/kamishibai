@@ -1,0 +1,90 @@
+---
+import "../styles/fonts.css";
+import "../styles/global.css";
+
+interface Crumb {
+  href?: string;
+  label: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+  lead?: string;
+  breadcrumb?: Crumb[];
+}
+
+const { title, description, home = false, lead, breadcrumb } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/logo.png", Astro.site);
+const pageTitle = title === "ぱそこん紙芝居" ? title : `${title} — ぱそこん紙芝居`;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content="ja_JP" />
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a href="/">
+          <img class="logo" src="/logo.png" alt="ぱそこん紙芝居" width="1400" height="479" />
+        </a>
+        <nav class="nav" aria-label="主要">
+          <a href="/#list" aria-current={path === "/" ? "page" : undefined}>紙芝居一覧</a>
+          <a href="/about/" aria-current={path === "/about/" ? "page" : undefined}>サイトについて</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap">
+        {
+          home ? (
+            <slot />
+          ) : (
+            <article>
+              {breadcrumb && breadcrumb.length > 0 ? (
+                <nav aria-label="パンくずリスト">
+                  <ol class="crumbs">
+                    {breadcrumb.map((crumb, index) => {
+                      const last = index === breadcrumb.length - 1;
+                      return (
+                        <li>
+                          {crumb.href && !last ? <a href={crumb.href}>{crumb.label}</a> : <span aria-current={last ? "page" : undefined}>{crumb.label}</span>}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </nav>
+              ) : null}
+              <h1>{title}</h1>
+              {lead ? <p class="lead">{lead}</p> : null}
+              <slot />
+            </article>
+          )
+        }
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>ぱそこん紙芝居は学習用の静的サイトです。計測タグは入れていません。</p>
+      </div>
+    </footer>
+  </body>
+</html>

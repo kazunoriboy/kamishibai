@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SortFrame from "../components/SortFrame.astro";
+import { getAnimations } from "../lib/animations";
+
+const animations = getAnimations();
+const description = "コンピュータの中を、一コマずつ。難しい仕組みも、動かしてみれば面白い。";
+
+const thumbModules = import.meta.glob("../components/thumbs/*.astro", { eager: true });
+
+const cards = animations.map((animation) => {
+  const entry = Object.entries(thumbModules).find(([path]) => path.endsWith(`/${animation.slug}.astro`));
+  const loaded = entry?.[1] as { default?: unknown } | undefined;
+  const Thumb = loaded?.default ?? null;
+  return { animation, Thumb };
+});
+---
+
+<BaseLayout title="ぱそこん紙芝居" description={description} home>
+  <section class="hero">
+    <h1>コンピュータの中を、一コマずつ。</h1>
+    <p class="tagline">難しい仕組みも、動かしてみれば面白い。</p>
+    <figure class="frames">
+      <figcaption class="frames-caption">配列を端へ送るバブルソートの、最初のひと巡りです。</figcaption>
+      <ol class="frame-row">
+        <SortFrame label="コマ1" state="比較" note="5と2を比べる" values={[5, 2, 4, 1]} marks={[0, 1]} />
+        <SortFrame label="コマ2" state="交換" note="5と2を入れ替えた" values={[2, 5, 4, 1]} marks={[0, 1]} />
+        <SortFrame label="コマ3" state="交換" note="5と4を入れ替えた" values={[2, 4, 5, 1]} marks={[1, 2]} />
+        <SortFrame label="コマ4" state="確定" note="5が右端で止まった" values={[2, 4, 1, 5]} marks={[3]} />
+      </ol>
+    </figure>
+  </section>
+  <section id="list" aria-labelledby="list-heading">
+    <h2 id="list-heading" class="section-head">紙芝居一覧</h2>
+    <ul class="cards">
+      {
+        cards.map(({ animation, Thumb }) => (
+          <li>
+            <a class="card" href={`/a/${animation.slug}/`}>
+              <div class="card-thumb">
+                {Thumb ? <Thumb /> : <span class="sr-only">{animation.category}</span>}
+              </div>
+              <div class="card-body">
+                <p class="card-category">{animation.category}</p>
+                <p class="card-title">{animation.title}</p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
