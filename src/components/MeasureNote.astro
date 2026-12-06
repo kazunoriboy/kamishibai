@@ -1,6 +1,7 @@
 ---
-const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
-const enabled = typeof measurementId === "string" && /^G-[A-Z0-9]+$/.test(measurementId);
+import { resolveGaMeasurementId } from "../lib/ga";
+
+const enabled = resolveGaMeasurementId() !== "";
 ---
 
 {

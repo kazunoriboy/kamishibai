@@ -1,11 +1,11 @@
 ---
 import MeasureNote from "../components/MeasureNote.astro";
 import SearchPanel from "../components/SearchPanel.astro";
+import { resolveGaMeasurementId } from "../lib/ga";
 import "../styles/fonts.css";
 import "../styles/global.css";
 
-const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
-const gaId = typeof measurementId === "string" && /^G-[A-Z0-9]+$/.test(measurementId) ? measurementId : "";
+const gaId = resolveGaMeasurementId();
 
 interface Crumb {
   href?: string;

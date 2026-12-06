@@ -2,7 +2,7 @@
 
 表示名は「ぱそこん紙芝居」です。コンピュータの仕組みを、一コマずつ動かしながら学ぶ静的サイトです。
 
-公開先は [https://toku1.tech/](https://toku1.tech/) です。フォントは `@fontsource` で同梱します。アクセス計測は、ビルド時に `PUBLIC_GA_MEASUREMENT_ID` があるときだけ Google アナリティクス 4 を読みます。
+公開先は [https://toku1.tech/](https://toku1.tech/) です。フォントは `@fontsource` で同梱します。アクセス計測は、本番ブランチ `main` のビルドだけ Google アナリティクス 4 を読みます。
 
 ## ローカルで見る
 
@@ -113,15 +113,22 @@ Git 連携で、次の設定にします。
 | ビルドコマンド | `npm run build` |
 | ビルド出力ディレクトリ | `dist` |
 | 本番ブランチ | `main` |
-| Node.js | 20 以上（環境変数 `NODE_VERSION` を `20` または `22`） |
+| Node.js | 20（`.node-version` と `.nvmrc`） |
 | ルートディレクトリ | リポジトリ直下 |
 | カスタムドメイン | `toku1.tech` |
 
-`NODE_VERSION` は、Pages の既定 Node が 18 以下のときに `20` または `22` を指定してください。リポジトリの `.node-version` は `20` です。
+Node.js の版は `.node-version` と `.nvmrc` で 20 に固定しています。Pages のダッシュボード環境変数には依存しません。
 
 ### Google アナリティクス
 
-本番の環境変数 `PUBLIC_GA_MEASUREMENT_ID` に測定 ID（`G-` で始まる）を入れると、`gtag.js` を読み、各ページで `page_view` を送ります。未設定のビルドではタグを出しません。プレビューには付けていません。
+測定 ID は `src/lib/ga.ts` の `GA_MEASUREMENT_ID`（`G-N9BE3BKZ6T`）です。公開してよい値です。`PUBLIC_GA_MEASUREMENT_ID` をビルド時に置くと、その値で上書きします。
+
+タグを出すのは次のどちらかのときだけです。
+
+- Cloudflare Pages が付ける `CF_PAGES_BRANCH` が `main`（本番）
+- `PUBLIC_GA_MEASUREMENT_ID` を明示したビルド
+
+プレビューブランチと手元の `npm run build` では出しません。出すビルドは `gtag.js` を読み、各ページで `page_view` を送ります。
 
 カスタムイベントは `gtag('event', 名前, パラメータ)` です。
 
