@@ -17,6 +17,14 @@ interface Props {
 
 const { meta } = Astro.props;
 const categoryHref = `/?cat=${encodeURIComponent(meta.category)}#list`;
+const related = getAnimations()
+  .filter((item) => item.slug !== meta.slug)
+  .map((item) => ({
+    item,
+    shared: item.tags.filter((tag) => meta.tags.includes(tag)),
+  }))
+  .filter((item) => item.shared.length > 0)
+  .sort((a, b) => b.shared.length - a.shared.length || a.item.title.localeCompare(b.item.title, "ja"));
 ---
 
 <BaseLayout
@@ -35,4 +43,17 @@ const categoryHref = `/?cat=${encodeURIComponent(meta.category)}#list`;
     {meta.tags.map((tag) => <a href={`/?tag=${encodeURIComponent(tag)}#list`}>{tag}</a>)}
   </p>
   <AnimationHost client:load slug={meta.slug} />
+  {related.length > 0 ? (
+    <section class="related" aria-labelledby="related-heading">
+      <h2 id="related-heading">関連する解説</h2>
+      <ul>
+        {related.map(({ item, shared }) => (
+          <li>
+            <a href={`/a/${item.slug}/`}>{item.title}</a>
+            <span class="related-tags">{shared.join("、")}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : null}
 </BaseLayout>
