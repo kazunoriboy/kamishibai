@@ -27,7 +27,7 @@ export default function Animation() {
       </LessonFrame>
       <section className="block">
         <h2>コードとの対応</h2>
-        <p>本の root(x) は「x が根なら x を返す。そうでなければ par[x] = root(par[x]) として、その値を返す」という形です。再帰で根まで登り、戻るときに par[x] に根を書き込むので、通った頂点が全部根の直下に移ります。</p>
+        <p>根を返す関数 root(x) は「x が根なら x を返す。そうでなければ par[x] = root(par[x]) として、その値を返す」という形です。再帰で根まで登り、戻るときに par[x] に根を書き込むので、通った頂点が全部根の直下に移ります。</p>
       </section>
       <aside className="callout">
         <p className="callout-lead">ポイント</p>

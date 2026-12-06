@@ -33,7 +33,7 @@ export const StepDetails = memo(function StepDetails({ step, packetIndex }: { st
       <Section heading="各機器が見るところ">
         <Table columns={["機器", "見るもの・やること"]} rows={current.sees.map((row) => [row[0], row[1]])} />
       </Section>
-      <Section heading="セキスペ試験ポイント">
+      <Section heading="セキュリティのポイント">
         <Callout lead={`手順${step + 1}：${current.title}`}>{current.exam}</Callout>
       </Section>
     </div>
@@ -48,7 +48,7 @@ export const Reference = memo(function Reference() {
         <Callout lead="中継機器が見る範囲">{RELAY_NOTE}</Callout>
       </Section>
       <Section heading="各層の機器とプロトコル早見表">
-        <Table columns={["層", "データの単位", "アドレス", "代表機器", "代表プロトコル", "試験で出る攻撃と対策"]} rows={CHEAT_ROWS} wide />
+        <Table columns={["層", "データの単位", "アドレス", "代表機器", "代表プロトコル", "代表的な攻撃と対策"]} rows={CHEAT_ROWS} wide />
         <p className="note">{TLS_NOTE}</p>
       </Section>
     </div>

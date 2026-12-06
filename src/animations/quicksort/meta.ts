@@ -2,8 +2,8 @@ import type { AnimationMeta } from "../../lib/types";
 
 export const meta = {
   slug: "quicksort",
-  title: "クイックソートをステップ実行",
-  description: "pivot を決め、未満を左、以上を右に分けて再帰で整列します。共通入力 [4, 1, 7, 3, 6, 1, 8, 5] を1手ずつ実行します。",
+  title: "クイックソートの仕組みをステップ実行で理解する",
+  description: "基準の値（ピボット）より小さいものを左、小さくないものを右に分けてから、左右を再帰で整えます。平均では速く、偏ると遅くなる理由を追えます。",
   category: "アルゴリズム",
   tags: ["ソート", "クイックソート", "分割統治", "計算量"],
   keywords: ["クイック", "ピボット", "pivot"],

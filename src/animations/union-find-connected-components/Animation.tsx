@@ -8,7 +8,7 @@ const notes = snaps.map((_, index) => connectedNote(snaps, index));
 export default function Animation() {
   return (
     <>
-      <p>図11.5と同じ形のグラフの辺を1本ずつ見て unite していきます。上が元のグラフ、下が裏で作られる Union-Find の木です。最後に残った根の数が連結成分の個数になります。</p>
+      <p>グラフの辺を1本ずつ見て、両端が別のグループなら木をつなぎます（unite）。上が元のグラフ、下が裏で作られる Union-Find（同じ仲間を木で管理する構造）の森です。最後に残った根の数が、つながった塊（連結成分）の個数になります。</p>
       <LessonFrame notes={notes}>
         {(step) => {
           const snap = snaps[step]!;

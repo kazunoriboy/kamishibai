@@ -1,0 +1,72 @@
+---
+import { getAnimations } from "../lib/animations";
+import { CATEGORIES } from "../lib/types";
+
+const tags: string[] = [];
+const seen = new Set<string>();
+for (const animation of getAnimations()) {
+  for (const tag of animation.tags) {
+    if (seen.has(tag)) continue;
+    seen.add(tag);
+    tags.push(tag);
+  }
+}
+
+function catHref(category: string): string {
+  return category ? `/?cat=${encodeURIComponent(category)}#list` : "/#list";
+}
+---
+
+<noscript>
+  <style>
+    #search-panel { display: block !important; }
+  </style>
+</noscript>
+<div class="search-panel" id="search-panel" hidden>
+  <form class="finder wrap" id="search-form" role="search" action="/#list" method="get">
+    <label class="search-field" for="catalog-q">検索</label>
+    <input
+      id="catalog-q"
+      name="q"
+      type="search"
+      enterkeyhint="search"
+      placeholder="タイトル、概要、分類、タグ"
+      autocomplete="off"
+      spellcheck="false"
+      aria-controls="cards"
+    />
+    <p class="finder-hint"><kbd>/</kbd> で開く、<kbd>Esc</kbd> で閉じる</p>
+    <div class="cat-row" role="radiogroup" aria-label="分類で絞り込む">
+      <a class="seg" data-cat="" href="/#list" role="radio" aria-checked="true">
+        すべて<span class="seg-count"></span><span class="seg-state"></span>
+      </a>
+      {
+        CATEGORIES.map((category) => (
+          <a class="seg" data-cat={category} href={catHref(category)} role="radio" aria-checked="false">
+            {category}
+            <span class="seg-count"></span>
+            <span class="seg-state"></span>
+          </a>
+        ))
+      }
+    </div>
+    <div class="sort-row" role="radiogroup" aria-label="並び順">
+      <a class="seg" data-sort="new" href="/#list" role="radio" aria-checked="true">新着順</a>
+      <a class="seg" data-sort="popular" href="/?sort=popular#list" role="radio" aria-checked="false">人気順</a>
+    </div>
+    <div class="tag-bar">
+      <button type="button" class="tag-toggle" id="tag-toggle" aria-expanded="false" aria-controls="tag-chips">
+        <span class="tag-label">タグで絞り込む（{tags.length}）</span><span class="tag-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="tag-selected" id="tag-selected"></div>
+    </div>
+    <div class="tag-chips" id="tag-chips" role="group" aria-label="タグで絞り込む" hidden>
+      {
+        tags.map((tag) => (
+          <a class="chip" href={`/?tag=${encodeURIComponent(tag)}#list`}>{tag}</a>
+        ))
+      }
+    </div>
+    <button type="button" class="btn" data-clear hidden>条件をクリア</button>
+  </form>
+</div>

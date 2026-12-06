@@ -2,7 +2,7 @@
 
 表示名は「ぱそこん紙芝居」です。コンピュータの仕組みを、一コマずつ動かしながら学ぶ静的サイトです。
 
-公開先は [https://toku1.tech/](https://toku1.tech/) です。計測タグは入れません。フォントは `@fontsource` で同梱し、実行時に外部の配信先へは接続しません。
+公開先は [https://toku1.tech/](https://toku1.tech/) です。フォントは `@fontsource` で同梱します。アクセス計測は、ビルド時に `PUBLIC_GA_MEASUREMENT_ID` があるときだけ Google アナリティクス 4 を読みます。
 
 ## ローカルで見る
 
@@ -45,7 +45,7 @@ npm run preview
 - コンピュータアーキテクチャ
 - AI・機械学習
 
-`tags` はカードと検索に出る言葉です。日本語でも技術用語でも構いません。`keywords` は検索だけに使う言い換えで、画面には出しません。解説一覧はタイトル、概要、分類、タグ、キーワードを、大文字小文字・全角半角・ひらがなカタカナを区別せずに絞り込みます。
+検索、分類、タグ、並び順はヘッダーの検索ボタンから開きます。条件が付いているときは、パネルを閉じていても一覧の上に残ります。`tags` はカードと検索に出る言葉です。日本語でも技術用語でも構いません。`keywords` は検索だけに使う言い換えで、画面には出しません。解説一覧はタイトル、概要、分類、タグ、キーワードを、大文字小文字・全角半角・ひらがなカタカナを区別せずに絞り込みます。
 
 ```ts
 import type { AnimationMeta } from "../../lib/types";
@@ -117,4 +117,22 @@ Git 連携で、次の設定にします。
 | ルートディレクトリ | リポジトリ直下 |
 | カスタムドメイン | `toku1.tech` |
 
-サイト自体の環境変数は不要です。`NODE_VERSION` だけ、Pages の既定 Node が 18 以下のときに指定してください。リポジトリの `.node-version` は `20` です。
+`NODE_VERSION` は、Pages の既定 Node が 18 以下のときに `20` または `22` を指定してください。リポジトリの `.node-version` は `20` です。
+
+### Google アナリティクス
+
+本番の環境変数 `PUBLIC_GA_MEASUREMENT_ID` に測定 ID（`G-` で始まる）を入れると、`gtag.js` を読み、各ページで `page_view` を送ります。未設定のビルドではタグを出しません。プレビューには付けていません。
+
+カスタムイベントは `gtag('event', 名前, パラメータ)` です。
+
+| イベント | パラメータ | いつ |
+| --- | --- | --- |
+| `like_click` | `slug`, `like_action`（`like` または `unlike`） | いいね、または取り消しが成功したとき |
+| `step_next` | `slug` | そのページのセッションで最初の「次のコマ」 |
+| `step_prev` | `slug` | そのページのセッションで最初の「前のコマ」 |
+| `autoplay_start` | `slug` | そのページのセッションで最初の自動再生 |
+| `catalog_search` | `query_length`, `category`, `tags` | 検索や絞り込みの操作から約 0.7 秒後。`tags` はカンマ区切り。クエリ本文は送りません |
+
+### いいね
+
+いいね数は Cloudflare D1 `kamishibai-likes`（バインディング `LIKES_DB`）に保存します。定義は `migrations/0001_likes.sql`、ローカルのバインディングは `wrangler.toml` です。`GET /api/likes` が一覧、`POST` と `DELETE` の `/api/likes/:slug` が加算と取り消しです。投票者は IP と User-Agent とソルトの SHA-256 だけで、生の IP は保存しません。

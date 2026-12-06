@@ -1,0 +1,15 @@
+---
+const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const enabled = typeof measurementId === "string" && /^G-[A-Z0-9]+$/.test(measurementId);
+---
+
+{
+  enabled ? (
+    <p>
+      利用状況の把握に Google アナリティクス（Cookie）を使っています。
+      <a href="https://policies.google.com/technologies/partner-sites">Google のポリシー</a>
+    </p>
+  ) : (
+    <p>このビルドでは計測タグを読み込んでいません。</p>
+  )
+}

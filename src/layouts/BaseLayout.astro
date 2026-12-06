@@ -1,6 +1,11 @@
 ---
+import MeasureNote from "../components/MeasureNote.astro";
+import SearchPanel from "../components/SearchPanel.astro";
 import "../styles/fonts.css";
 import "../styles/global.css";
+
+const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const gaId = typeof measurementId === "string" && /^G-[A-Z0-9]+$/.test(measurementId) ? measurementId : "";
 
 interface Crumb {
   href?: string;
@@ -41,6 +46,22 @@ const path = Astro.url.pathname;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta property="og:locale" content="ja_JP" />
+    {
+      gaId ? (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+          <script is:inline define:vars={{ gaId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            window.gtag = gtag;
+            gtag("js", new Date());
+            gtag("config", gaId, { send_page_view: true });
+          </script>
+        </>
+      ) : null
+    }
   </head>
   <body>
     <a class="skip" href="#main">本文へ</a>
@@ -49,11 +70,20 @@ const path = Astro.url.pathname;
         <a href="/">
           <img class="logo" src="/logo.png" alt="ぱそこん紙芝居" width="1400" height="479" />
         </a>
-        <nav class="nav" aria-label="主要">
-          <a href="/#list" aria-current={path === "/" ? "page" : undefined}>解説一覧</a>
-          <a href="/about/" aria-current={path === "/about/" ? "page" : undefined}>サイトについて</a>
-        </nav>
+        <div class="nav-tools">
+          <nav class="nav" aria-label="主要">
+            <a href="/#list" aria-current={path === "/" ? "page" : undefined}>解説一覧</a>
+            <a href="/about/" aria-current={path === "/about/" ? "page" : undefined}>サイトについて</a>
+          </nav>
+          <button type="button" class="search-open" id="search-open" aria-label="検索" aria-expanded="false" aria-controls="search-panel">
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+              <path d="M10.2 10.2 13.2 13.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+          </button>
+        </div>
       </div>
+      <SearchPanel />
     </header>
     <main id="main">
       <div class="wrap">
@@ -86,8 +116,15 @@ const path = Astro.url.pathname;
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <p>ぱそこん紙芝居は学習用の静的サイトです。計測タグは入れていません。</p>
+        <MeasureNote />
       </div>
     </footer>
+    <script>
+      import { setupLikes } from "../scripts/likes";
+      import { setupSearchPanel } from "../scripts/search-ui";
+
+      setupLikes();
+      setupSearchPanel();
+    </script>
   </body>
 </html>
