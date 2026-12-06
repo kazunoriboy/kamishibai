@@ -1,0 +1,8 @@
+name = "kamishibai"
+compatibility_date = "2026-12-06"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "LIKES_DB"
+database_name = "kamishibai-likes"
+database_id = "7dfdc622-a403-4e42-8d7e-8d19c5c1d99d"

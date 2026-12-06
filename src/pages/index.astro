@@ -1,9 +1,8 @@
 ---
+import LikeButton from "../components/LikeButton.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getAnimations } from "../lib/animations";
 import { searchBlob } from "../lib/search";
-import { CATEGORIES } from "../lib/types";
-
 const animations = getAnimations();
 const description = "コンピュータの中を、一コマずつ。本では理解できない難しい仕組みも、動かしてみればよく分かる。";
 
@@ -42,48 +41,23 @@ function tagHref(tag: string): string {
     <h1>コンピュータの中を、一コマずつ。</h1>
     <p class="tagline">本では理解できない難しい仕組みも、動かしてみればよく分かる。</p>
   </section>
+  <section class="popular" id="popular" hidden aria-labelledby="popular-heading">
+    <h2 id="popular-heading" class="section-head">人気の解説</h2>
+    <ol id="popular-list"></ol>
+  </section>
   <section id="list" aria-labelledby="list-heading" data-catalog>
     <div class="list-head">
       <h2 id="list-heading" class="section-head">解説一覧</h2>
       <p class="result-count" id="result-count" aria-live="polite">{animations.length} 件</p>
     </div>
-    <form class="finder" role="search" action="/#list" method="get">
-      <label class="search-field" for="catalog-q">検索</label>
-      <input
-        id="catalog-q"
-        name="q"
-        type="search"
-        placeholder="タイトル、概要、分類、タグ"
-        autocomplete="off"
-        spellcheck="false"
-        aria-controls="cards"
-      />
-      <p class="finder-hint"><kbd>/</kbd> で検索に移動、<kbd>Esc</kbd> で条件をクリア</p>
-      <div class="cat-row" role="radiogroup" aria-label="分類で絞り込む">
-        <button type="button" class="seg" data-cat="" role="radio" aria-checked="true">
-          すべて<span class="seg-count"></span><span class="seg-state"></span>
-        </button>
-        {
-          CATEGORIES.map((category) => (
-            <button type="button" class="seg" data-cat={category} role="radio" aria-checked="false">
-              {category}
-              <span class="seg-count"></span>
-              <span class="seg-state"></span>
-            </button>
-          ))
-        }
-      </div>
-      <details class="tag-fold" id="tag-fold">
-        <summary id="tag-summary">タグ</summary>
-        <div class="tag-chips" id="tag-chips" role="group" aria-label="タグで絞り込む"></div>
-      </details>
-      <button type="button" class="btn" data-clear hidden>条件をクリア</button>
-    </form>
+    <div class="filter-summary" id="filter-summary" hidden></div>
     <ul class="cards" id="cards">
       {
         cards.map(({ animation, Thumb, keywords, search, visible }) => (
           <li
             class="card-item"
+            data-slug={animation.slug}
+            data-date={animation.date}
             data-title={animation.title}
             data-description={animation.description}
             data-category={animation.category}
@@ -93,17 +67,18 @@ function tagHref(tag: string): string {
             data-visible={visible}
           >
             <article class="card">
-              <a class="card-main" href={`/a/${animation.slug}/`}>
-                <div class="card-thumb">{Thumb ? <Thumb /> : <span class="sr-only">{animation.category}</span>}</div>
-              </a>
+              <div class="card-thumb">{Thumb ? <Thumb /> : <span class="sr-only">{animation.category}</span>}</div>
               <div class="card-body">
-                <p class="card-category">
-                  <a href={catHref(animation.category)}>
-                    <span data-field="category">{animation.category}</span>
-                  </a>
-                </p>
+                <div class="card-kicker">
+                  <p class="card-category">
+                    <a class="badge" data-cat={animation.category} href={catHref(animation.category)}>
+                      <span data-field="category">{animation.category}</span>
+                    </a>
+                  </p>
+                  <span class="pop-badge" data-pop hidden>人気</span>
+                </div>
                 <h3 class="card-title">
-                  <a href={`/a/${animation.slug}/`}>
+                  <a class="card-link" href={`/a/${animation.slug}/`}>
                     <span data-field="title">{animation.title}</span>
                   </a>
                 </h3>
@@ -114,16 +89,18 @@ function tagHref(tag: string): string {
                 {
                   animation.tags.length > 0 && (
                     <ul class="card-tags">
-                      {animation.tags.map((tag) => (
+                      {animation.tags.slice(0, 3).map((tag) => (
                         <li>
                           <a href={tagHref(tag)}>
                             <span data-tag-text={tag}>{tag}</span>
                           </a>
                         </li>
                       ))}
+                      {animation.tags.length > 3 && <li class="tag-more">+{animation.tags.length - 3}</li>}
                     </ul>
                   )
                 }
+                <LikeButton slug={animation.slug} />
               </div>
             </article>
           </li>

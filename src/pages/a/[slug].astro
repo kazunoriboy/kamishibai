@@ -1,5 +1,6 @@
 ---
 import AnimationHost from "../../components/AnimationHost";
+import LikeButton from "../../components/LikeButton.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getAnimations } from "../../lib/animations";
 import type { AnimationMeta } from "../../lib/types";
@@ -38,11 +39,18 @@ const related = getAnimations()
     { label: meta.title },
   ]}
 >
-  <p class="topic-tags">
-    <a href={categoryHref}>{meta.category}</a>
-    {meta.tags.map((tag) => <a href={`/?tag=${encodeURIComponent(tag)}#list`}>{tag}</a>)}
-  </p>
+  <div class="title-row">
+    <p class="topic-tags">
+      <a class="badge" data-cat={meta.category} href={categoryHref}>{meta.category}</a>
+      {meta.tags.map((tag) => <a href={`/?tag=${encodeURIComponent(tag)}#list`}>{tag}</a>)}
+    </p>
+    <LikeButton slug={meta.slug} />
+  </div>
   <AnimationHost client:load slug={meta.slug} />
+  <div class="like-end">
+    <p>この解説は役に立ちましたか</p>
+    <LikeButton slug={meta.slug} />
+  </div>
   {related.length > 0 ? (
     <section class="related" aria-labelledby="related-heading">
       <h2 id="related-heading">関連する解説</h2>

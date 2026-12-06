@@ -1,0 +1,14 @@
+---
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+---
+
+<button type="button" class="like" data-like={slug} aria-pressed="false" aria-label="いいね。この解説が役に立った">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path d="M8 13.2 3.2 8.5a3.1 3.1 0 0 1 4.4-4.4L8 4.5l.4-.4a3.1 3.1 0 0 1 4.4 4.4Z"></path>
+  </svg>
+  <span data-like-count hidden></span>
+</button>

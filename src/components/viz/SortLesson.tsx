@@ -37,11 +37,11 @@ export function SortLesson({ kind, snaps }: { kind: SortKey; snaps: Snap[] }) {
               {snap.a2 ? <ArrayRow label="a2" values={snap.a2} marks={one(snap.a2Hl)} /> : null}
             </section>
             <section className="block">
-              <h2>{kind === "insertion" ? "コード（code 12.1）" : "コード（本の実装と同じ流れ）"}</h2>
+              <h2>コード（C++の実装例）</h2>
               <CodeView lines={CODES[kind]} hl={snap.line} />
               <div className="table-wrap">
                 <table className="table">
-                  <caption>表12.1 計算量と安定性</caption>
+                  <caption>計算量と安定性</caption>
                   <thead>
                     <tr>
                       <th>ソート</th>

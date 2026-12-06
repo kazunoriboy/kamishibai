@@ -53,7 +53,7 @@ export default function Animation() {
         <p>名前順に並べたあとで点数順に並べ直すとき、安定ソートなら同じ点数の中では名前順が残ります。不安定だと、同じ点数のあいだで名前の順番が崩れることがあります。</p>
       </aside>
       <section className="block">
-        <h2>表12.1 計算量と安定性</h2>
+        <h2>計算量と安定性</h2>
         <div className="table-wrap">
           <table className="table">
             <thead>

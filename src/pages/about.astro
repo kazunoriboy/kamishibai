@@ -1,4 +1,5 @@
 ---
+import MeasureNote from "../components/MeasureNote.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const description = "ぱそこん紙芝居は、コンピュータの仕組みを一コマずつ動かして学ぶサイトです。";
@@ -28,6 +29,7 @@ const description = "ぱそこん紙芝居は、コンピュータの仕組み�
       <li>AI・機械学習</li>
     </ul>
     <h2>計測について</h2>
-    <p>アクセス解析や外部の計測タグは入れていません。ページの表示に、実行時の外部配信は使いません。</p>
+    <MeasureNote />
+    <p>フォントはサイトに同梱していて、ページの表示自体に外部の配信は使いません。</p>
   </div>
 </BaseLayout>

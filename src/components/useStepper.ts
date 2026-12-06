@@ -1,9 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
+import { trackOnce } from "../scripts/analytics";
 
 type Options = {
   getAutoplayMs?: (step: number) => number;
   onReset?: () => void;
 };
+
+function pageSlug(): string {
+  if (typeof location === "undefined") return "";
+  return location.pathname.match(/^\/a\/([^/]+)\/?$/)?.[1] ?? "";
+}
 
 export function useStepper(count: number, options: Options = {}) {
   const [step, setStep] = useState(0);
@@ -14,10 +20,14 @@ export function useStepper(count: number, options: Options = {}) {
 
   const goPrev = useCallback(() => {
     setStep((current) => Math.max(0, current - 1));
+    const slug = pageSlug();
+    if (slug) trackOnce(`step_prev:${slug}`, "step_prev", { slug });
   }, []);
 
   const goNext = useCallback(() => {
     setStep((current) => Math.min(last, current + 1));
+    const slug = pageSlug();
+    if (slug) trackOnce(`step_next:${slug}`, "step_next", { slug });
   }, [last]);
 
   const reset = useCallback(() => {
@@ -70,5 +80,11 @@ export function useStepper(count: number, options: Options = {}) {
     return () => window.clearTimeout(id);
   }, [auto, step, last, getAutoplayMs]);
 
-  return { step, setStep: select, auto, setAuto, goPrev, goNext, reset, last, count };
+  const setAutoTracked = useCallback((value: boolean) => {
+    setAuto(value);
+    const slug = pageSlug();
+    if (value && slug) trackOnce(`autoplay_start:${slug}`, "autoplay_start", { slug });
+  }, []);
+
+  return { step, setStep: select, auto, setAuto: setAutoTracked, goPrev, goNext, reset, last, count };
 }
