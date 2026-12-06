@@ -12,14 +12,15 @@ export function Button({
   variant?: "default" | "primary";
 }) {
   return (
-    <button
-      type="button"
-      className={variant === "primary" ? "btn primary" : "btn"}
-      onClick={onClick}
-      disabled={disabled}
-    >
-      {label}
-    </button>
+      <button
+        type="button"
+        className={variant === "primary" ? "btn primary" : "btn"}
+        onClick={onClick}
+        disabled={disabled}
+        aria-label={label}
+      >
+        {label}
+      </button>
   );
 }
 
@@ -37,7 +38,7 @@ export function Select({
   return (
     <label className="select">
       <span className="select-label">{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)}>
+      <select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)}>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}

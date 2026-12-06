@@ -1,10 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SortFrame from "../components/SortFrame.astro";
 import { getAnimations } from "../lib/animations";
+import { searchBlob } from "../lib/search";
+import { CATEGORIES } from "../lib/types";
 
 const animations = getAnimations();
-const description = "コンピュータの中を、一コマずつ。難しい仕組みも、動かしてみれば面白い。";
+const description = "コンピュータの中を、一コマずつ。本では理解できない難しい仕組みも、動かしてみればよく分かる。";
 
 const thumbModules = import.meta.glob("../components/thumbs/*.astro", { eager: true });
 
@@ -12,42 +13,132 @@ const cards = animations.map((animation) => {
   const entry = Object.entries(thumbModules).find(([path]) => path.endsWith(`/${animation.slug}.astro`));
   const loaded = entry?.[1] as { default?: unknown } | undefined;
   const Thumb = loaded?.default ?? null;
-  return { animation, Thumb };
+  const keywords = animation.keywords ?? [];
+  return {
+    animation,
+    Thumb,
+    keywords,
+    search: searchBlob([animation.title, animation.description, animation.category, ...animation.tags, ...keywords]),
+    visible: searchBlob([animation.title, animation.description, animation.category, ...animation.tags]),
+  };
 });
+
+function catHref(category: string): string {
+  return `/?cat=${encodeURIComponent(category)}#list`;
+}
+
+function tagHref(tag: string): string {
+  return `/?tag=${encodeURIComponent(tag)}#list`;
+}
 ---
 
 <BaseLayout title="ぱそこん紙芝居" description={description} home>
+  <noscript>
+    <style>
+      html.is-filtering .cards { visibility: visible; }
+    </style>
+  </noscript>
   <section class="hero">
     <h1>コンピュータの中を、一コマずつ。</h1>
-    <p class="tagline">難しい仕組みも、動かしてみれば面白い。</p>
-    <figure class="frames">
-      <figcaption class="frames-caption">配列を端へ送るバブルソートの、最初のひと巡りです。</figcaption>
-      <ol class="frame-row">
-        <SortFrame label="コマ1" state="比較" note="5と2を比べる" values={[5, 2, 4, 1]} marks={[0, 1]} />
-        <SortFrame label="コマ2" state="交換" note="5と2を入れ替えた" values={[2, 5, 4, 1]} marks={[0, 1]} />
-        <SortFrame label="コマ3" state="交換" note="5と4を入れ替えた" values={[2, 4, 5, 1]} marks={[1, 2]} />
-        <SortFrame label="コマ4" state="確定" note="5が右端で止まった" values={[2, 4, 1, 5]} marks={[3]} />
-      </ol>
-    </figure>
+    <p class="tagline">本では理解できない難しい仕組みも、動かしてみればよく分かる。</p>
   </section>
-  <section id="list" aria-labelledby="list-heading">
-    <h2 id="list-heading" class="section-head">紙芝居一覧</h2>
-    <ul class="cards">
+  <section id="list" aria-labelledby="list-heading" data-catalog>
+    <div class="list-head">
+      <h2 id="list-heading" class="section-head">解説一覧</h2>
+      <p class="result-count" id="result-count" aria-live="polite">{animations.length} 件</p>
+    </div>
+    <form class="finder" role="search" action="/#list" method="get">
+      <label class="search-field" for="catalog-q">検索</label>
+      <input
+        id="catalog-q"
+        name="q"
+        type="search"
+        placeholder="タイトル、概要、分類、タグ"
+        autocomplete="off"
+        spellcheck="false"
+        aria-controls="cards"
+      />
+      <p class="finder-hint"><kbd>/</kbd> で検索に移動、<kbd>Esc</kbd> で条件をクリア</p>
+      <div class="cat-row" role="radiogroup" aria-label="分類で絞り込む">
+        <button type="button" class="seg" data-cat="" role="radio" aria-checked="true">
+          すべて<span class="seg-count"></span><span class="seg-state"></span>
+        </button>
+        {
+          CATEGORIES.map((category) => (
+            <button type="button" class="seg" data-cat={category} role="radio" aria-checked="false">
+              {category}
+              <span class="seg-count"></span>
+              <span class="seg-state"></span>
+            </button>
+          ))
+        }
+      </div>
+      <details class="tag-fold" id="tag-fold">
+        <summary id="tag-summary">タグ</summary>
+        <div class="tag-chips" id="tag-chips" role="group" aria-label="タグで絞り込む"></div>
+      </details>
+      <button type="button" class="btn" data-clear hidden>条件をクリア</button>
+    </form>
+    <ul class="cards" id="cards">
       {
-        cards.map(({ animation, Thumb }) => (
-          <li>
-            <a class="card" href={`/a/${animation.slug}/`}>
-              <div class="card-thumb">
-                {Thumb ? <Thumb /> : <span class="sr-only">{animation.category}</span>}
-              </div>
+        cards.map(({ animation, Thumb, keywords, search, visible }) => (
+          <li
+            class="card-item"
+            data-title={animation.title}
+            data-description={animation.description}
+            data-category={animation.category}
+            data-tags={animation.tags.join("\u001f")}
+            data-keywords={keywords.join("\u001f")}
+            data-search={search}
+            data-visible={visible}
+          >
+            <article class="card">
+              <a class="card-main" href={`/a/${animation.slug}/`}>
+                <div class="card-thumb">{Thumb ? <Thumb /> : <span class="sr-only">{animation.category}</span>}</div>
+              </a>
               <div class="card-body">
-                <p class="card-category">{animation.category}</p>
-                <p class="card-title">{animation.title}</p>
+                <p class="card-category">
+                  <a href={catHref(animation.category)}>
+                    <span data-field="category">{animation.category}</span>
+                  </a>
+                </p>
+                <h3 class="card-title">
+                  <a href={`/a/${animation.slug}/`}>
+                    <span data-field="title">{animation.title}</span>
+                  </a>
+                </h3>
+                <p class="card-desc">
+                  <span data-field="description">{animation.description}</span>
+                </p>
+                <p class="card-keys" data-field="keywords" hidden />
+                {
+                  animation.tags.length > 0 && (
+                    <ul class="card-tags">
+                      {animation.tags.map((tag) => (
+                        <li>
+                          <a href={tagHref(tag)}>
+                            <span data-tag-text={tag}>{tag}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )
+                }
               </div>
-            </a>
+            </article>
           </li>
         ))
       }
     </ul>
+    <div class="empty" id="catalog-empty" hidden>
+      <p>該当する解説はありません。</p>
+      <button type="button" class="btn" data-clear>条件をクリア</button>
+    </div>
   </section>
 </BaseLayout>
+
+<script>
+  import { setupCatalog } from "../scripts/catalog";
+
+  setupCatalog();
+</script>

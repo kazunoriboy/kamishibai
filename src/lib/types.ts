@@ -15,5 +15,7 @@ export type AnimationMeta = {
   title: string;
   description: string;
   category: Category;
+  tags: readonly string[];
+  keywords?: readonly string[];
   date: string;
 };

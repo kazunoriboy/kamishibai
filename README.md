@@ -45,6 +45,8 @@ npm run preview
 - コンピュータアーキテクチャ
 - AI・機械学習
 
+`tags` はカードと検索に出る言葉です。日本語でも技術用語でも構いません。`keywords` は検索だけに使う言い換えで、画面には出しません。解説一覧はタイトル、概要、分類、タグ、キーワードを、大文字小文字・全角半角・ひらがなカタカナを区別せずに絞り込みます。
+
 ```ts
 import type { AnimationMeta } from "../../lib/types";
 
@@ -53,6 +55,8 @@ export const meta = {
   title: "作品のタイトル",
   description: "学習ページの概要",
   category: "アルゴリズム",
+  tags: ["ソート", "配列"],
+  keywords: ["並び替え"],
   date: "2026-12-06",
 } satisfies AnimationMeta;
 ```
