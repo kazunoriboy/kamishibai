@@ -31,6 +31,15 @@ function assertMeta(meta: AnimationMeta, folder: string): void {
   if (!CATEGORIES.includes(meta.category)) {
     throw new Error(`category は定められた分類にしてください: ${folder}`);
   }
+  if (!Array.isArray(meta.tags) || meta.tags.some((tag) => typeof tag !== "string" || !tag.trim())) {
+    throw new Error(`tags は文字列の配列にしてください: ${folder}`);
+  }
+  if (new Set(meta.tags).size !== meta.tags.length) {
+    throw new Error(`tags が重複しています: ${folder}`);
+  }
+  if (meta.keywords && meta.keywords.some((word) => typeof word !== "string" || !word.trim())) {
+    throw new Error(`keywords は文字列の配列にしてください: ${folder}`);
+  }
 }
 
 export function getAnimations(): AnimationMeta[] {

@@ -54,8 +54,7 @@ p {
 
 h1,
 h2,
-.card-title,
-.frame-label {
+.card-title {
   font-family: var(--serif);
   font-weight: 600;
 }
@@ -161,50 +160,6 @@ main {
   font-size: 1.05rem;
 }
 
-.frames {
-  margin: 1.75rem 0 0;
-}
-
-.frames-caption {
-  margin: 0 0 0.7rem;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-}
-
-.frame-row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(11.5rem, 1fr));
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0 0 0.25rem;
-  list-style: none;
-  overflow-x: auto;
-}
-
-.frame {
-  border: 1px solid var(--border);
-  background: var(--bg);
-  padding: 0.65rem 0.7rem 0.75rem;
-}
-
-.frame-label {
-  margin: 0 0 0.45rem;
-  font-size: 0.95rem;
-}
-
-.frame svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.frame-note {
-  margin: 0.45rem 0 0;
-  color: var(--text-secondary);
-  font-size: 0.82rem;
-  line-height: 1.6;
-}
-
 .section-head {
   margin: 0 0 0.9rem;
   font-size: 1.35rem;
@@ -227,11 +182,27 @@ main {
   border-radius: 6px;
   background: var(--bg);
   color: inherit;
-  text-decoration: none;
 }
 
 .card:hover {
   border-color: var(--text);
+}
+
+.card-main,
+.card-title a,
+.card-category a,
+.card-tags a,
+.topic-tags a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-title a:hover,
+.card-category a:hover,
+.card-tags a:hover,
+.topic-tags a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .card-thumb {
@@ -262,6 +233,186 @@ main {
   margin: 0;
   font-size: 1.05rem;
   line-height: 1.55;
+}
+
+.card-desc,
+.card-keys {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.card-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.card-tags,
+.topic-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-tags a,
+.topic-tags a {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.78rem;
+}
+
+.list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.list-head .section-head {
+  margin-bottom: 0;
+}
+
+.result-count {
+  margin: 0;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.finder {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1rem 0 1.15rem;
+}
+
+.finder > .btn {
+  justify-self: start;
+}
+
+.search-field {
+  font-weight: 700;
+}
+
+.finder input[type="search"] {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  font-size: 1.02rem;
+}
+
+.finder-hint {
+  margin: -0.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.cat-row,
+.tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cat-row {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+}
+
+.seg,
+.chip {
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.seg {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.6rem;
+  font-size: 0.88rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.5rem;
+  font-size: 0.84rem;
+}
+
+.seg[aria-checked="true"],
+.chip[aria-pressed="true"] {
+  border-color: var(--text);
+  font-weight: 700;
+}
+
+.seg:disabled,
+.chip:disabled {
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.seg-count,
+.chip-count {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+.seg-state,
+.chip-state {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.tag-fold {
+  border-top: 1px solid var(--border);
+  padding-top: 0.45rem;
+}
+
+.tag-fold summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.tag-chips {
+  margin-top: 0.55rem;
+}
+
+.empty {
+  margin: 0.5rem 0 0;
+}
+
+.empty p {
+  margin: 0 0 0.7rem;
+}
+
+mark.hit {
+  background: var(--accent-subtle);
+  color: inherit;
+  border-bottom: 1px solid var(--accent);
+}
+
+html.is-filtering .cards {
+  visibility: hidden;
 }
 
 .crumbs {
@@ -361,8 +512,7 @@ main {
 
 .stage,
 .diagram-scroll,
-.table-wrap,
-.frame-row {
+.table-wrap {
   max-width: 100%;
 }
 

@@ -16,6 +16,7 @@ interface Props {
 }
 
 const { meta } = Astro.props;
+const categoryHref = `/?cat=${encodeURIComponent(meta.category)}#list`;
 ---
 
 <BaseLayout
@@ -24,10 +25,14 @@ const { meta } = Astro.props;
   lead={meta.description}
   breadcrumb={[
     { href: "/", label: "ぱそこん紙芝居" },
-    { href: "/#list", label: "紙芝居一覧" },
-    { label: meta.category },
+    { href: "/#list", label: "解説一覧" },
+    { href: categoryHref, label: meta.category },
     { label: meta.title },
   ]}
 >
+  <p class="topic-tags">
+    <a href={categoryHref}>{meta.category}</a>
+    {meta.tags.map((tag) => <a href={`/?tag=${encodeURIComponent(tag)}#list`}>{tag}</a>)}
+  </p>
   <AnimationHost client:load slug={meta.slug} />
 </BaseLayout>

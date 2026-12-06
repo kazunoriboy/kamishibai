@@ -26,6 +26,9 @@ const path = Astro.url.pathname;
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      if (location.search) document.documentElement.classList.add("is-filtering");
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -47,7 +50,7 @@ const path = Astro.url.pathname;
           <img class="logo" src="/logo.png" alt="ぱそこん紙芝居" width="1400" height="479" />
         </a>
         <nav class="nav" aria-label="主要">
-          <a href="/#list" aria-current={path === "/" ? "page" : undefined}>紙芝居一覧</a>
+          <a href="/#list" aria-current={path === "/" ? "page" : undefined}>解説一覧</a>
           <a href="/about/" aria-current={path === "/about/" ? "page" : undefined}>サイトについて</a>
         </nav>
       </div>
