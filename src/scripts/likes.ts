@@ -1,6 +1,7 @@
 import { track } from "./analytics";
 
 const STORAGE_KEY = "kamishibai-liked";
+const FRESH_KEY = "kamishibai-like-fresh";
 
 type Counts = Record<string, number>;
 
@@ -26,6 +27,31 @@ function writeLiked(liked: Set<string>): void {
   } catch {
     /* ignore */
   }
+}
+
+function readFresh(): Counts | null {
+  try {
+    const raw = sessionStorage.getItem(FRESH_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { at?: number; counts?: Counts };
+    if (!parsed.at || !parsed.counts || Date.now() - parsed.at > 45000) return null;
+    return parsed.counts;
+  } catch {
+    return null;
+  }
+}
+
+function writeFresh(counts: Counts): void {
+  try {
+    sessionStorage.setItem(FRESH_KEY, JSON.stringify({ at: Date.now(), counts }));
+  } catch {
+    /* ignore */
+  }
+}
+
+function mergeCounts(server: Counts): Counts {
+  const fresh = readFresh();
+  return fresh ? { ...server, ...fresh } : server;
 }
 
 function publish(counts: Counts): void {
@@ -90,6 +116,7 @@ export function setupLikes(): void {
       else liked.delete(slug);
       track("like_click", { slug, like_action: body.liked ? "like" : "unlike" });
       writeLiked(liked);
+      writeFresh(counts);
       publish(counts);
     } catch {
       if (was) liked.add(slug);
@@ -114,13 +141,13 @@ export function setupLikes(): void {
   paint();
 
   if (counts) return;
-  void fetch("/api/likes")
+  void fetch("/api/likes", { cache: "no-store" })
     .then((response) => {
       if (!response.ok) throw new Error(String(response.status));
       return response.json() as Promise<Counts>;
     })
     .then((body) => {
-      counts = body;
+      counts = mergeCounts(body);
       publish(body);
       paint();
     })
