@@ -1,0 +1,33 @@
+---
+import AnimationHost from "../../components/AnimationHost";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAnimations } from "../../lib/animations";
+import type { AnimationMeta } from "../../lib/types";
+
+export function getStaticPaths() {
+  return getAnimations().map((meta) => ({
+    params: { slug: meta.slug },
+    props: { meta },
+  }));
+}
+
+interface Props {
+  meta: AnimationMeta;
+}
+
+const { meta } = Astro.props;
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  lead={meta.description}
+  breadcrumb={[
+    { href: "/", label: "ぱそこん紙芝居" },
+    { href: "/#list", label: "紙芝居一覧" },
+    { label: meta.category },
+    { label: meta.title },
+  ]}
+>
+  <AnimationHost client:load slug={meta.slug} />
+</BaseLayout>

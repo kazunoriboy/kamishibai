@@ -1,0 +1,51 @@
+---
+interface Props {
+  label: string;
+  note: string;
+  values: readonly number[];
+  marks: readonly number[];
+  state: "比較" | "交換" | "確定";
+}
+
+const { label, note, values, marks, state } = Astro.props;
+const stroke = state === "比較" ? "#D15A40" : state === "交換" ? "#577C99" : "#769578";
+---
+
+<li class="frame">
+  <p class="frame-label">{label}</p>
+  <svg viewBox="0 0 220 92" role="img" aria-label={`${label}。${note}`}>
+    {
+      values.map((value, index) => {
+        const marked = marks.includes(index);
+        const x = 14 + index * 50;
+        return (
+          <g>
+            <rect
+              x={x}
+              y={22}
+              width={40}
+              height={44}
+              fill="#ffffff"
+              stroke={marked ? stroke : "#D8D8D8"}
+              stroke-width={marked ? 3 : 1.5}
+            />
+            <text
+              x={x + 20}
+              y={50}
+              text-anchor="middle"
+              font-size="20"
+              font-family="JetBrains Mono, ui-monospace, monospace"
+              fill="#292C29"
+            >
+              {value}
+            </text>
+          </g>
+        );
+      })
+    }
+    <text x={14} y={16} font-size="12" font-weight="700" fill={stroke}>
+      {state}
+    </text>
+  </svg>
+  <p class="frame-note">{note}</p>
+</li>
