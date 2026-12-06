@@ -23,7 +23,6 @@ export function setupSearchPanel(): void {
     if (!open) return;
     input.focus();
     input.select();
-    panel.scrollIntoView({ block: "start" });
   }
 
   button.addEventListener("click", () => setOpen(panel.hidden));

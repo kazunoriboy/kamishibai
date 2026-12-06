@@ -24,7 +24,10 @@ function catHref(category: string): string {
 </noscript>
 <div class="search-panel" id="search-panel" hidden>
   <form class="finder wrap" id="search-form" role="search" action="/#list" method="get">
-    <label class="search-field" for="catalog-q">検索</label>
+    <div class="search-head">
+      <label class="search-field" for="catalog-q">検索</label>
+      <p class="finder-hint"><kbd>/</kbd> で開く、<kbd>Esc</kbd> で閉じる</p>
+    </div>
     <input
       id="catalog-q"
       name="q"
@@ -35,7 +38,6 @@ function catHref(category: string): string {
       spellcheck="false"
       aria-controls="cards"
     />
-    <p class="finder-hint"><kbd>/</kbd> で開く、<kbd>Esc</kbd> で閉じる</p>
     <div class="cat-row" role="radiogroup" aria-label="分類で絞り込む">
       <a class="seg" data-cat="" href="/#list" role="radio" aria-checked="true">
         すべて<span class="seg-count"></span><span class="seg-state"></span>
