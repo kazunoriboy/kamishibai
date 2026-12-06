@@ -28,15 +28,19 @@ export function Stepper({
   onSpeed: (speed: number) => void;
 }) {
   const title = titles[step] ?? "";
+  const playbackLabel = auto ? "一時停止" : "自動再生";
   return (
-    <div className="controller">
-      <div className="controller-row">
+    <section className="controller" role="region" aria-label="操作パネル">
+      <p className="controller-label">操作パネル</p>
+      <div className="controller-row" role="group" aria-label="コマ送り">
         <Button label="最初に戻る" onClick={onReset} />
         <Button label="前のコマ" onClick={onPrev} disabled={step === 0} />
         <Button label="次のコマ" onClick={onNext} variant="primary" disabled={step >= count - 1} />
-        <button type="button" className="btn" aria-pressed={auto} onClick={() => onAuto(!auto)}>
-          {auto ? "一時停止" : "自動再生"}
+        <button type="button" className="btn" aria-pressed={auto} aria-label={playbackLabel} onClick={() => onAuto(!auto)}>
+          {playbackLabel}
         </button>
+      </div>
+      <div className="controller-row">
         <Select
           label="再生速度"
           value={String(speed)}
@@ -62,6 +66,6 @@ export function Stepper({
       <p className="kbd-hint">
         <kbd>←</kbd> <kbd>→</kbd> でコマを移動できます。
       </p>
-    </div>
+    </section>
   );
 }
