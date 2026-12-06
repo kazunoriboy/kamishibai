@@ -1,5 +1,5 @@
 /** Public GA4 measurement ID. Overridable with PUBLIC_GA_MEASUREMENT_ID. */
-export const GA_MEASUREMENT_ID = "G-N9BE3BKZ6T";
+export const GA_MEASUREMENT_ID = "G-LFGHLVCLPP";
 
 const ID_PATTERN = /^G-[A-Z0-9]+$/;
 
