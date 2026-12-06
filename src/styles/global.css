@@ -142,19 +142,24 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 4px;
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   cursor: pointer;
 }
 
+.search-open:hover,
 .search-open[aria-expanded="true"] {
-  border-color: var(--text);
   background: var(--bg-subtle);
+}
+
+.search-open:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
 
 .search-panel {
@@ -174,6 +179,8 @@ a {
 }
 
 .search-panel .finder {
+  width: min(1080px, calc(100% - var(--space-5)));
+  max-width: 1080px;
   margin-block: 0;
   margin-inline: auto;
   gap: var(--space-2);
@@ -1637,6 +1644,12 @@ svg text {
 
 .site-footer a {
   color: inherit;
+}
+
+#search-form {
+  width: min(1080px, calc(100% - var(--space-5)));
+  max-width: 1080px;
+  margin-inline: auto;
 }
 
 @media print {
