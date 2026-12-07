@@ -768,6 +768,43 @@ html.is-filtering .cards {
   border-left: 3px solid var(--accent);
 }
 
+.motion-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.player {
+  margin-top: var(--space-5);
+  padding: var(--space-3);
+  border: 2px solid var(--accent);
+  background: var(--accent-subtle);
+}
+
+.player .diagram-scroll,
+.player .stage,
+.player .code-view,
+.player .bucket-board,
+.player .choice-row,
+.player .table-wrap {
+  background: var(--bg);
+}
+
+.player .step-explain {
+  background: var(--bg);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+  padding-right: var(--space-3);
+}
+
 body:has(.controller) {
   padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
 }
@@ -975,6 +1012,10 @@ body:has(.controller) {
   .controller .btn {
     transition: none;
   }
+
+  .controller .btn-accent.is-hint {
+    animation: none;
+  }
 }
 
 .btn {
@@ -1019,6 +1060,33 @@ body:has(.controller) {
 .controller .btn:disabled {
   color: rgba(255, 255, 255, 0.55);
   opacity: 1;
+}
+
+.controller .btn-accent {
+  background: var(--accent);
+  border-color: #fff;
+  color: #fff;
+}
+
+.controller .btn-accent:hover:not(:disabled) {
+  background: #b8432c;
+  border-color: #fff;
+  color: #fff;
+}
+
+.controller .btn-accent:disabled {
+  background: rgba(209, 90, 64, 0.35);
+  border-color: transparent;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@keyframes motion-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(209, 90, 64, 0.65); }
+  100% { box-shadow: 0 0 0 9px rgba(209, 90, 64, 0); }
+}
+
+.controller .btn-accent.is-hint {
+  animation: motion-pulse 1.8s ease-out infinite;
 }
 
 .select {
