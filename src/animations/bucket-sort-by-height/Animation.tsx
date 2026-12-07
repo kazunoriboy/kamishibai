@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { MotionMark } from "../../components/MotionMark";
 import { Stepper } from "../../components/Stepper";
 import { usePanel } from "../../components/usePanel";
 import { HeightNotes } from "../../components/viz/HeightNotes";
@@ -22,6 +23,8 @@ export default function Animation() {
   return (
     <>
       <p>身長の十の位でエリアに分かれ、エリアの中だけ並べてから端からつなぎます。分布が均一なときと、全員が同じエリアに偏ったときで、中の作業量が変わります。</p>
+      <div className="player">
+      <MotionMark />
       <fieldset className="choice-row">
         <legend>分布</legend>
         <label>
@@ -53,6 +56,7 @@ export default function Animation() {
         onSelect={panel.setStep}
         onSpeed={panel.setSpeed}
       />
+      </div>
       <HeightNotes />
     </>
   );

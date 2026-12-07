@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { MotionMark } from "../../components/MotionMark";
 import { Stepper } from "../../components/Stepper";
 import { useStepper } from "../../components/useStepper";
 import { Diagram } from "./Diagram";
@@ -61,6 +62,7 @@ export default function Animation() {
       <noscript>
         <p className="noscript-note">コマの移動とパケットの動きには JavaScript が必要です。最初のコマと、下の早見表は表示されています。</p>
       </noscript>
+      <MotionMark />
       <div className="diagram-caption">
         <p className="diagram-headline">{view.headline}</p>
         <p className="diagram-subline">{view.subline}</p>

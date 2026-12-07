@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { MotionMark } from "./MotionMark";
 import { Stepper } from "./Stepper";
 import { usePanel } from "./usePanel";
 
@@ -14,6 +15,7 @@ export function LessonFrame({
   const note = notes[step] ?? "";
   return (
     <div className="player">
+      <MotionMark />
       <div className="step-copy" aria-live="polite">
         <p className="step-index">
           手順 {step + 1} / {notes.length}
