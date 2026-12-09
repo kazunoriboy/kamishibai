@@ -793,6 +793,7 @@ html.is-filtering .cards {
 
 .player .diagram-scroll,
 .player .stage,
+.player .figure,
 .player .code-view,
 .player .bucket-board,
 .player .choice-row,
@@ -1727,5 +1728,609 @@ svg text {
   .controller,
   .skip {
     display: none;
+  }
+}
+
+.figure {
+  overflow-x: auto;
+  margin-top: var(--space-3);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure.person svg {
+  max-width: 300px;
+}
+
+.topo .graph {
+  color: var(--text);
+}
+
+.topo .graph text {
+  fill: currentColor;
+}
+
+.topo .edge line {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.topo .edge polygon {
+  fill: var(--line);
+}
+
+.topo .edge.hot line {
+  stroke: var(--text);
+  stroke-width: 3.5;
+}
+
+.topo .edge.hot polygon {
+  fill: var(--text);
+}
+
+.topo .node {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.topo .node.run {
+  fill: #f8efd4;
+  stroke: none;
+}
+
+.topo .node.done {
+  fill: #e7eef3;
+  stroke: none;
+}
+
+.topo .node.focus {
+  stroke: var(--text);
+  stroke-width: 3;
+}
+
+.topo .body line {
+  fill: none;
+  stroke: var(--text-secondary);
+}
+
+.topo .body line.limb {
+  stroke: var(--bg-subtle);
+}
+
+.topo .body circle,
+.topo .body rect,
+.topo .body ellipse {
+  fill: var(--bg-subtle);
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+}
+
+.topo .body circle.face {
+  fill: var(--text);
+  stroke: var(--text);
+}
+
+.topo .body path.face {
+  fill: none;
+  stroke: var(--text);
+}
+
+.cloth {
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.cloth.on {
+  opacity: 1;
+}
+
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chain li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chain-sep {
+  color: var(--text-secondary);
+}
+
+.chain-item {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.chain-item.on {
+  border: 2px solid var(--accent);
+  font-weight: 700;
+}
+
+.order-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.order-slot {
+  text-align: center;
+}
+
+.order-cell {
+  min-width: 4.5rem;
+  padding: 0.45rem 0.35rem;
+  border: 1.5px dashed var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.order-cell.filled {
+  border-style: solid;
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.order-cell.hot {
+  border-width: 3px;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.order-key {
+  margin-top: 0.15rem;
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.cell-ok {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloth {
+    transition: none;
+  }
+}
+
+body:has(.topo) .bar {
+  min-height: 3.25rem;
+}
+
+body:has(.topo) .logo {
+  height: 46px;
+}
+
+body:has(.topo) main {
+  padding-top: 6px;
+  padding-bottom: 8px;
+}
+
+body:has(.topo) .crumbs {
+  margin-bottom: 2px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+body:has(.topo) h1 {
+  margin: 0 0 2px;
+  font-size: 1.28rem;
+  line-height: 1.25;
+}
+
+body:has(.topo) .lead {
+  margin: 0 0 4px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+body:has(.topo) .title-row {
+  margin-bottom: 6px;
+  gap: 6px;
+}
+
+body:has(.topo) .like {
+  margin-top: 0;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+body:has(.topo) .like-end {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+body:has(.topo) .related {
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+body:has(.topo) {
+  padding-bottom: calc(4.6rem + env(safe-area-inset-bottom));
+}
+
+.player.topo {
+  position: relative;
+  margin-top: 0;
+  padding: 4px 6px 6px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topo-slot[data-panel="graph"] {
+  position: relative;
+}
+
+.topo .motion-mark {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  z-index: 1;
+  margin: 0;
+  padding: 0 8px;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.topo .noscript-note {
+  margin-bottom: 4px;
+}
+
+.topo-board {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "left right"
+    "note note";
+  gap: 6px;
+}
+
+.topo-col {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.topo-col.left {
+  grid-area: left;
+  grid-template-rows: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+.topo-col.right {
+  grid-area: right;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+}
+
+.topo-callout {
+  grid-area: note;
+  min-width: 0;
+}
+
+.topo-callout .callout {
+  margin: 0;
+  padding: 4px 8px;
+}
+
+.topo-callout .callout-lead,
+.topo-callout .callout p {
+  display: inline;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.topo-callout .callout-lead {
+  margin-right: 0.35rem;
+}
+
+.topo-slot {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  scroll-margin-top: 7rem;
+  scroll-margin-bottom: 12rem;
+}
+
+.topo-slot.is-hot {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.topo-slot.is-hot h2 {
+  color: var(--accent);
+}
+
+.topo .block {
+  margin: 0;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.topo .block h2 {
+  margin: 0 0 1px;
+  padding: 0;
+  border: 0;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.topo .legend-list {
+  margin: 0 0 2px;
+  gap: 0.15rem 0.55rem;
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.topo .note {
+  margin: 1px 0 0;
+  font-size: 0.7rem;
+  line-height: 1.25;
+}
+
+.topo .figure {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topo .figure svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+}
+
+.topo .figure.person svg {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+}
+
+.topo .code-view {
+  flex: 1;
+  min-height: 0;
+  padding: 2px 0;
+  overflow: auto;
+}
+
+.topo .code-view {
+  padding: 1px 0;
+}
+
+.topo .code-line {
+  grid-template-columns: 1.35rem minmax(0, 1fr);
+  gap: 0.3rem;
+  padding: 0 0.35rem;
+  font-size: 11.5px;
+  line-height: 1.1;
+}
+
+.topo .chain {
+  margin: 0;
+  gap: 0.25rem;
+  flex-wrap: nowrap;
+}
+
+.topo .chain-item {
+  padding: 0 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.topo .chain-item.on {
+  border-width: 1px;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.topo .order-row {
+  margin: 0;
+  gap: 4px;
+}
+
+.topo .order-slot {
+  flex: 1;
+  min-width: 0;
+}
+
+.topo .order-cell {
+  min-width: 0;
+  padding: 2px 2px;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.topo .order-cell.hot {
+  border-width: 1.5px;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.topo .order-key {
+  margin-top: 0;
+  font-size: 0.6rem;
+  line-height: 1.2;
+}
+
+.topo .table {
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.topo .table th,
+.topo .table td {
+  padding: 1px 0.4rem;
+  line-height: 1.25;
+}
+
+.topo .row-current {
+  background: var(--bg);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.topo-dock {
+  position: fixed;
+  z-index: 25;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.topo-caption {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.topo-cap-phase,
+.topo-cap-title,
+.topo-cap-note {
+  margin-right: 0.4rem;
+}
+
+.topo-cap-phase {
+  flex: none;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.topo-cap-title {
+  flex: none;
+  font-weight: 700;
+}
+
+.topo-cap-note {
+  min-width: 0;
+}
+
+.topo-dock .controller {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  transform: none;
+  width: min(440px, 38vw);
+  flex: none;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .topo-slot.is-hot {
+    animation: topo-hot 0.7s ease;
+  }
+}
+
+@keyframes topo-hot {
+  from {
+    box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  to {
+    box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 8px transparent;
+  }
+}
+
+@media (max-width: 959px) {
+  body:has(.topo) {
+    padding-bottom: calc(11rem + env(safe-area-inset-bottom));
+  }
+
+  .player.topo {
+    height: auto;
+    overflow: visible;
+  }
+
+  .topo-board {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+  }
+
+  .topo-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topo .figure {
+    min-height: 180px;
+  }
+
+  .topo .figure.person {
+    min-height: 240px;
+  }
+
+  .topo .code-view {
+    overflow: visible;
+  }
+
+  .topo-dock {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .topo-caption {
+    flex-wrap: wrap;
+  }
+
+  .topo-cap-note {
+    flex: 1 1 12rem;
+  }
+
+  .topo-dock .controller {
+    width: auto;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo-slot.is-hot {
+    animation: none;
   }
 }
