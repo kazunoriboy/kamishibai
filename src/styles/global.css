@@ -291,6 +291,8 @@ main {
   display: flex;
   flex-direction: column;
   min-height: 100%;
+  /* 直角のサムネイルが上の角丸枠線に重なって欠けて見えるのを防ぐ */
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--bg);
