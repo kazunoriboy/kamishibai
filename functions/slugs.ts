@@ -8,6 +8,7 @@ export const SLUGS: readonly string[] = [
   "insertion-sort",
   "merge-sort",
   "merge-sort-by-height",
+  "packet-bucket-relay",
   "quicksort",
   "stable-sort",
   "topological-sort-clothes",
