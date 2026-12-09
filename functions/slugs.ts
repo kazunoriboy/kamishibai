@@ -10,6 +10,7 @@ export const SLUGS: readonly string[] = [
   "merge-sort-by-height",
   "quicksort",
   "stable-sort",
+  "topological-sort-clothes",
   "union-find-connected-components",
   "union-find-path-compression",
   "union-find-union-by-size",
