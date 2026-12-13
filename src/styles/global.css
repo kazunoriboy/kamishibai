@@ -2426,3 +2426,318 @@ body:has(.topo) {
     animation: none;
   }
 }
+
+.player:has(.org-map) {
+  overflow-x: clip;
+}
+
+.org-timeline,
+.org-map,
+.org-cards,
+.org-map-foot {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.org-timeline {
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.2rem 0.55rem;
+}
+
+.org-timeline-track {
+  position: relative;
+  min-width: 46rem;
+}
+
+.org-timeline-rail {
+  position: absolute;
+  left: calc(100% / 30);
+  right: calc(100% / 30);
+  top: 0.55rem;
+  height: 2px;
+  background: var(--border);
+  pointer-events: none;
+}
+
+.org-timeline-rail.is-done {
+  right: auto;
+  width: calc((100% - 100% / 15) * var(--org-p, 0));
+  background: var(--text);
+}
+
+.org-timeline-nodes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(15, minmax(2.75rem, 1fr));
+}
+
+.org-year {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.org-year-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  box-sizing: border-box;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+}
+
+.org-year.is-seen .org-year-dot,
+.org-year.is-current .org-year-dot {
+  border-color: var(--bg);
+  outline: 1px solid var(--text);
+}
+
+.org-year.is-current .org-year-dot {
+  width: 1.05rem;
+  height: 1.05rem;
+  outline-width: 2px;
+}
+
+.org-year-num,
+.org-year-abbr {
+  color: var(--text-secondary);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.org-year-num {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.org-year-abbr {
+  font-size: 0.68rem;
+}
+
+.org-year.is-current .org-year-num,
+.org-year.is-current .org-year-abbr {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.org-year:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.org-map {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.org-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--sans);
+}
+
+.org-scroll-hint {
+  display: none;
+  margin: 0.65rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 799px) {
+  .org-scroll-hint {
+    display: block;
+  }
+
+  .org-map svg {
+    min-width: 860px;
+  }
+}
+
+.org-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: org-ring 1.8s ease-out infinite;
+}
+
+.org-pulse-late {
+  animation-delay: 0.9s;
+}
+
+.org-arc.is-hot {
+  animation: org-dash 1.2s linear infinite;
+}
+
+.org-label {
+  animation: org-fade 0.4s ease-out;
+}
+
+@keyframes org-ring {
+  from {
+    opacity: 0.75;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes org-dash {
+  from {
+    stroke-dashoffset: 22;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes org-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.org-map-foot {
+  margin-top: 0.65rem;
+}
+
+.org-count {
+  margin: 0;
+  font-weight: 700;
+}
+
+.org-count span {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.org-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.85rem;
+  margin: 0.35rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org-legend li,
+.org-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.org-legend li {
+  font-size: 0.84rem;
+}
+
+.org-legend-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  flex: none;
+}
+
+.org-cat {
+  margin-left: 0.55rem;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.org-cards {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.org-card {
+  margin: 0;
+  padding: 0.7rem 0.9rem 0.85rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.org-card h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.org-card p {
+  margin: 0;
+}
+
+.org-card-now {
+  border-color: var(--text);
+}
+
+.org-key-label {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.org-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org-keys li {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  background: var(--bg);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.org-card .note {
+  margin-top: 0.55rem;
+}
+
+@media (min-width: 800px) {
+  .org-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .org-card-now {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .org-pulse,
+  .org-arc.is-hot,
+  .org-label {
+    animation: none;
+  }
+}
