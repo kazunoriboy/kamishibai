@@ -141,9 +141,10 @@ export default function Animation() {
       <p>
         1947年のISOから2016年のOpen CSIRT Foundationまで、15の団体がいつ・どこで生まれたかを世界地図で追います。ピンと年表をクリックすると、その年へ直接飛べます。
       </p>
-      <div className="player">
-        <MotionMark />
-        <div className="org-timeline" aria-label="誕生年の年表">
+      <div className="player org-stage">
+        <div className="org-top">
+          <MotionMark />
+          <div className="org-timeline" aria-label="誕生年の年表">
           <div className="org-timeline-track">
             <div className="org-timeline-rail" />
             <div className="org-timeline-rail is-done" style={{ ["--org-p" as string]: String(cur / (STEPS.length - 1)) }} />
@@ -169,7 +170,10 @@ export default function Animation() {
             </div>
           </div>
         </div>
+        </div>
         <p className="org-scroll-hint">地図や年表が画面に収まらないときは、横にスクロールできます。</p>
+        <div className="org-split">
+        <div className="org-map-col">
         <div className="org-map">
           <svg viewBox={`0 0 ${MAP_W} ${MAP_H.toFixed(1)}`} role="img" aria-label="大西洋を中心にした世界地図。登場した団体の位置">
             <rect x={0} y={0} width={MAP_W} height={MAP_H} fill={OCEAN} />
@@ -202,8 +206,8 @@ export default function Animation() {
         </div>
         <div className="org-map-foot">
           <p className="org-count">
-            地図に登場した団体 <strong>{cur + 1}</strong>
-            <span> / {STEPS.length}</span>
+            登場 <strong>{cur + 1}</strong>
+            <span>/{STEPS.length}</span>
           </p>
           <ul className="org-legend">
             {CATS.map((item) => (
@@ -213,8 +217,10 @@ export default function Animation() {
               </li>
             ))}
           </ul>
-          <p className="note">黒い点は実際の所在地、色の丸は団体です。丸をクリックすると、その年へ移動します。破線の丸は、位置が目安の団体です。</p>
+          <p className="org-foot-note">黒点＝所在地、丸＝団体（クリックで移動）、破線＝目安。</p>
         </div>
+        </div>
+        <div className="org-side">
         <div className="step-copy" aria-live="polite">
           <p className="step-index">
             手順 {cur + 1} / {STEPS.length}
@@ -249,6 +255,8 @@ export default function Animation() {
             {step.later ? <p className="note">{step.later}</p> : null}
             {step.link ? <p className="note">つながり：{step.link}</p> : null}
           </section>
+        </div>
+        </div>
         </div>
         <Stepper
           step={cur}
