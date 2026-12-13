@@ -138,9 +138,6 @@ export default function Animation() {
 
   return (
     <>
-      <p className="org-intro">
-        1947年のISOから2016年のOpen CSIRT Foundationまで、15の団体がいつ・どこで生まれたかを世界地図で追います。ピンと年表をクリックすると、その年へ直接飛べます。
-      </p>
       <div className="player org-stage">
         <div className="org-top">
           <MotionMark />
@@ -217,7 +214,7 @@ export default function Animation() {
               </li>
             ))}
           </ul>
-          <p className="org-foot-note">黒点＝所在地、丸＝団体（クリックで移動）、破線＝目安。</p>
+          <p className="org-foot-note">黒点＝所在地、丸＝団体（クリックで移動）、破線＝目安。年表の年でも移動できます。</p>
         </div>
         </div>
         <div className="org-side">
@@ -228,31 +225,33 @@ export default function Animation() {
               <span className="org-legend-dot" style={{ background: color }} />
               {CAT_LABEL[step.cat]}
             </span>
+            <span className="org-place">所在地：{step.place}</span>
           </p>
           <h2 className="step-title">
             {step.year}年 {step.name}
           </h2>
-          <p className="note">所在地：{step.place}</p>
         </div>
-        <div className="org-cards">
-          <section className="org-card">
+        <div className="org-blocks">
+          <section className="org-block">
             <h3>当時の世の中の状況</h3>
-            <p>{step.ctx}</p>
+            <p className="org-body">{step.ctx}</p>
           </section>
-          <section className="org-card">
+          <section className="org-block">
             <h3>何を解決したくて誕生したか</h3>
-            <p>{step.why}</p>
+            <p className="org-body">{step.why}</p>
           </section>
-          <section className="org-card org-card-now">
+          <section className="org-block org-block-now">
             <h3>現在の役割</h3>
-            <p>{step.now}</p>
-            <p className="org-key-label">主なキーワード</p>
-            <ul className="org-keys">
-              {step.keys.map((key) => (
-                <li key={key}>{key}</li>
-              ))}
-            </ul>
+            <p className="org-body">{step.now}</p>
             {step.later ? <p className="note">{step.later}</p> : null}
+            <div className="org-keys-row">
+              <p className="org-key-label">主なキーワード</p>
+              <ul className="org-keys">
+                {step.keys.map((key) => (
+                  <li key={key}>{key}</li>
+                ))}
+              </ul>
+            </div>
             {step.link ? <p className="note">つながり：{step.link}</p> : null}
           </section>
         </div>

@@ -2405,7 +2405,7 @@ body:has(.topo) .related {
 .org-split {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-3);
   min-width: 0;
 }
 
@@ -2414,9 +2414,28 @@ body:has(.topo) .related {
   min-width: 0;
 }
 
+.org-side {
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.org-stage .step-copy {
+  margin-top: 0;
+}
+
+.org-stage .step-title {
+  min-height: 0;
+  margin: 0.15rem 0 0.35rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
 .org-timeline,
 .org-map,
-.org-cards,
+.org-blocks,
 .org-map-foot {
   max-width: 100%;
   min-width: 0;
@@ -2664,47 +2683,64 @@ body:has(.topo) .related {
   font-weight: 500;
 }
 
-.org-cards {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 0.85rem;
-}
-
-.org-card {
-  margin: 0;
-  padding: 0.7rem 0.9rem 0.85rem;
-  border: 1px solid var(--border);
-  background: var(--bg);
-}
-
-.org-card h3 {
-  margin: 0 0 0.3rem;
-  font-family: var(--sans);
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1.4;
+.org-place {
+  display: block;
+  margin-top: 0.2rem;
   color: var(--text-secondary);
+  font-weight: 500;
 }
 
-.org-card p {
+.org-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.org-block {
   margin: 0;
 }
 
-.org-card-now {
-  border-color: var(--text);
+.org-block h3 {
+  margin: 0 0 var(--space-1);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.org-block-now h3 {
+  color: var(--accent);
+}
+
+.org-block p,
+.org-body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.org-keys-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
 }
 
 .org-key-label {
-  margin-top: 0.75rem;
-  font-size: 0.78rem;
+  margin: 0;
+  font-size: 0.92rem;
   font-weight: 700;
+  line-height: 1.5;
 }
 
 .org-keys {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0.35rem 0 0;
+  gap: var(--space-2);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -2712,59 +2748,109 @@ body:has(.topo) .related {
 .org-keys li {
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 0.05rem 0.6rem;
+  padding: 0.1rem 0.7rem;
   background: var(--bg);
-  font-size: 0.78rem;
-  line-height: 1.55;
+  font-size: 0.92rem;
+  line-height: 1.6;
 }
 
-.org-card .note {
-  margin-top: 0.55rem;
+.org-block .note {
+  margin-top: var(--space-2);
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
+  body:has(.org-stage) .wrap {
+    width: min(1264px, calc(100% - 16px));
+  }
+
+  body:has(.org-stage) article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    align-items: center;
+  }
+
+  body:has(.org-stage) .crumbs {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  body:has(.org-stage) h1 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  body:has(.org-stage) .title-row {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    margin: 0;
+  }
+
+  body:has(.org-stage) .lead,
+  body:has(.org-stage) .org-stage,
+  body:has(.org-stage) .like-end,
+  body:has(.org-stage) .related {
+    grid-column: 1 / -1;
+  }
+
   .org-stage {
-    width: min(1240px, calc(100vw - 40px));
+    width: 100%;
     max-width: none;
-    margin-top: 4px;
-    margin-left: calc((100% - min(1240px, 100vw - 40px)) / 2);
-    padding: 8px 12px 6px;
-    font-size: 13px;
-    line-height: 1.4;
+    margin-top: 6px;
+    margin-left: 0;
+    padding: 8px 12px;
+  }
+
+  .org-stage .org-top {
+    height: 48px;
+    align-items: center;
   }
 
   .org-stage .org-top .org-timeline {
     flex: 1;
-    padding: 0.2rem 0.15rem 0.3rem;
+    height: 44px;
+    padding: 2px 2px 3px;
+    overflow: hidden;
   }
 
   .org-stage .org-timeline-track {
     min-width: 0;
+    height: 100%;
+  }
+
+  .org-stage .org-year {
+    height: 40px;
+    justify-content: flex-start;
   }
 
   .org-stage .org-year-num {
-    font-size: 0.68rem;
+    font-size: 0.8rem;
+    line-height: 1.2;
   }
 
   .org-stage .org-year-abbr {
-    font-size: 0.62rem;
+    font-size: 0.72rem;
+    line-height: 1.2;
   }
 
   .org-stage .org-year-dot {
-    width: 0.62rem;
-    height: 0.62rem;
+    width: 0.7rem;
+    height: 0.7rem;
   }
 
   .org-stage .org-year.is-current .org-year-dot {
-    width: 0.85rem;
-    height: 0.85rem;
+    width: 0.9rem;
+    height: 0.9rem;
   }
 
   .org-split {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-    gap: 10px;
-    align-items: start;
+    grid-template-columns: 500px minmax(0, 1fr);
+    gap: 12px 18px;
+    align-items: stretch;
   }
 
   .org-map-col {
@@ -2776,7 +2862,8 @@ body:has(.topo) .related {
   }
 
   .org-side {
-    align-self: start;
+    align-self: stretch;
+    padding: 8px 12px 8px 14px;
   }
 
   /* 右カラムの文章量で伸び縮みしない。幅に対する地図の比率だけを高さにする */
@@ -2801,8 +2888,9 @@ body:has(.topo) .related {
   .org-stage .org-map-foot {
     flex: none;
     flex-wrap: wrap;
+    align-items: baseline;
     row-gap: 2px;
-    margin-top: 4px;
+    margin-top: 6px;
   }
 
   .org-stage .org-count,
@@ -2810,84 +2898,101 @@ body:has(.topo) .related {
     white-space: nowrap;
   }
 
+  .org-stage .org-count {
+    font-size: 0.92rem;
+  }
+
   .org-stage .org-legend {
     flex: none;
     flex-wrap: nowrap;
-    gap: 0.15rem 0.4rem;
+    gap: 4px 10px;
     margin: 0;
-    font-size: 0.72rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
   }
 
   .org-stage .org-foot-note {
     flex: 1 1 100%;
     overflow: visible;
     white-space: normal;
-    font-size: 0.7rem;
-  }
-
-  .org-stage .step-copy {
-    margin-top: 0;
-  }
-
-  .org-stage .step-index {
-    font-size: 0.78rem;
-    line-height: 1.3;
-  }
-
-  .org-stage .step-title {
-    min-height: 0;
-    margin: 0 0 2px;
-    padding: 0;
-    border: 0;
-    font-size: 1rem;
-    line-height: 1.3;
-  }
-
-  .org-stage .step-copy .note {
-    margin: 0;
-    font-size: 0.75rem;
-    line-height: 1.35;
-  }
-
-  .org-stage .org-cards {
-    grid-template-columns: 1fr;
-    gap: 4px;
-    margin-top: 4px;
-  }
-
-  .org-stage .org-card {
-    padding: 4px 8px 5px;
-  }
-
-  .org-stage .org-card h3 {
-    margin-bottom: 2px;
-    font-size: 0.72rem;
-  }
-
-  .org-stage .org-card p,
-  .org-stage .org-card .note {
-    font-size: 12px;
-    line-height: 1.35;
-  }
-
-  .org-stage .org-key-label {
-    margin-top: 0.35rem;
-    font-size: 0.7rem;
-  }
-
-  .org-stage .org-keys {
-    gap: 4px;
-    margin-top: 0.2rem;
-  }
-
-  .org-stage .org-keys li {
-    padding: 0 0.45rem;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     line-height: 1.45;
   }
 
-  .org-stage .org-card .note {
-    margin-top: 0.3rem;
+  .org-stage .step-index {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .org-stage .org-place {
+    display: inline;
+    margin: 0;
+  }
+
+  .org-stage .org-place::before {
+    content: "・";
+    margin: 0 0.35rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .org-stage .step-title {
+    margin: 2px 0 0;
+    font-size: 1.22rem;
+    line-height: 1.4;
+  }
+
+  .org-stage .org-blocks {
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  /* 見出しを本文の行頭に置き、枠を積まずに段を分ける */
+  .org-stage .org-block h3,
+  .org-stage .org-block .org-body {
+    display: inline;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .org-stage .org-block h3 {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .org-stage .org-block h3::after {
+    content: " — ";
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .org-stage .org-block .note {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-top: 8px;
+  }
+
+  .org-stage .org-keys {
+    display: contents;
+  }
+
+  .org-stage .org-keys-row {
+    gap: 6px 8px;
+    margin-top: 8px;
+  }
+
+  .org-stage .org-key-label {
+    font-size: 0.85rem;
+  }
+
+  .org-stage .org-keys {
+    gap: 6px 8px;
+  }
+
+  .org-stage .org-keys li {
+    padding: 0.05rem 0.65rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
   }
 
   body:has(.org-stage) .bar {
@@ -2899,44 +3004,43 @@ body:has(.topo) .related {
   }
 
   body:has(.org-stage) main {
-    padding-top: 4px;
-    padding-bottom: 4px;
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
 
   body:has(.org-stage) .crumbs {
     margin-bottom: 4px;
-    font-size: 0.8rem;
-    line-height: 1.35;
+    font-size: 0.84rem;
+    line-height: 1.45;
   }
 
   body:has(.org-stage) h1 {
-    margin: 0 0 4px;
-    font-size: 1.35rem;
-    line-height: 1.3;
-  }
-
-  body:has(.org-stage) .lead,
-  body:has(.org-stage) .org-intro {
-    max-width: none;
-    margin: 0 0 4px;
-    font-size: 0.82rem;
+    margin: 0;
+    font-size: 1.45rem;
     line-height: 1.35;
   }
 
+  body:has(.org-stage) .lead {
+    max-width: none;
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
   body:has(.org-stage) .title-row {
-    margin-bottom: 8px;
-    gap: 8px;
+    margin: 0;
+    gap: 12px;
   }
 
   body:has(.org-stage) .like {
     margin-top: 0;
-    padding-top: 2px;
-    padding-bottom: 2px;
+    padding-top: 4px;
+    padding-bottom: 4px;
   }
 
   body:has(.org-stage) .like-end {
-    margin-top: calc(var(--space-6) + var(--space-3));
-    padding-top: var(--space-2);
+    margin-top: 10rem;
+    padding-top: var(--space-3);
   }
 
   body:has(.org-stage) .related {
@@ -2947,6 +3051,64 @@ body:has(.topo) .related {
   body:has(.org-stage) .site-footer {
     padding-top: 8px;
     padding-bottom: 8px;
+  }
+}
+
+@media (min-width: 1440px) {
+  body:has(.org-stage) .wrap {
+    width: min(1360px, calc(100% - 48px));
+  }
+
+  body:has(.org-stage) h1 {
+    margin: 0;
+    font-size: 1.65rem;
+  }
+
+  body:has(.org-stage) .lead {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  body:has(.org-stage) .like-end {
+    margin-top: 14rem;
+  }
+
+  body:has(.org-stage) .title-row {
+    margin: 0;
+  }
+
+  .org-stage {
+    padding: 14px 16px;
+  }
+
+  .org-split {
+    grid-template-columns: 620px minmax(0, 1fr);
+    gap: 16px 24px;
+  }
+
+  .org-side {
+    padding: 12px 18px 16px 16px;
+  }
+
+  .org-stage .org-blocks {
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .org-stage .org-block h3,
+  .org-stage .org-block .org-body,
+  .org-stage .org-block .note {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .org-stage .step-title {
+    font-size: 1.35rem;
+  }
+
+  .org-stage .org-keys li {
+    font-size: 0.92rem;
   }
 }
 
