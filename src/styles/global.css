@@ -2426,3 +2426,516 @@ body:has(.topo) {
     animation: none;
   }
 }
+
+.player:has(.org-map) {
+  overflow-x: clip;
+}
+
+.org-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.org-top .motion-mark {
+  flex: none;
+  margin: 0;
+}
+
+.org-split {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.org-map-col,
+.org-side {
+  min-width: 0;
+}
+
+.org-timeline,
+.org-map,
+.org-cards,
+.org-map-foot {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.org-timeline {
+  overflow-x: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.2rem 0.55rem;
+}
+
+.org-timeline-track {
+  position: relative;
+  min-width: 46rem;
+}
+
+.org-timeline-rail {
+  position: absolute;
+  left: calc(100% / 30);
+  right: calc(100% / 30);
+  top: 0.55rem;
+  height: 2px;
+  background: var(--border);
+  pointer-events: none;
+}
+
+.org-timeline-rail.is-done {
+  right: auto;
+  width: calc((100% - 100% / 15) * var(--org-p, 0));
+  background: var(--text);
+}
+
+.org-timeline-nodes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(15, minmax(2.75rem, 1fr));
+}
+
+.org-year {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.org-year-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  box-sizing: border-box;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+}
+
+.org-year.is-seen .org-year-dot,
+.org-year.is-current .org-year-dot {
+  border-color: var(--bg);
+  outline: 1px solid var(--text);
+}
+
+.org-year.is-current .org-year-dot {
+  width: 1.05rem;
+  height: 1.05rem;
+  outline-width: 2px;
+}
+
+.org-year-num,
+.org-year-abbr {
+  color: var(--text-secondary);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.org-year-num {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.org-year-abbr {
+  font-size: 0.68rem;
+}
+
+.org-year.is-current .org-year-num,
+.org-year.is-current .org-year-abbr {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.org-year:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.org-map {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.org-map-col .org-map {
+  margin-top: 0;
+}
+
+.org-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--sans);
+}
+
+.org-scroll-hint {
+  display: none;
+  margin: 0.65rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+}
+
+@media (max-width: 799px) {
+  .org-scroll-hint {
+    display: block;
+  }
+
+  .org-map svg {
+    min-width: 860px;
+  }
+}
+
+.org-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: org-ring 1.8s ease-out infinite;
+}
+
+.org-pulse-late {
+  animation-delay: 0.9s;
+}
+
+.org-arc.is-hot {
+  animation: org-dash 1.2s linear infinite;
+}
+
+.org-label {
+  animation: org-fade 0.4s ease-out;
+}
+
+@keyframes org-ring {
+  from {
+    opacity: 0.75;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes org-dash {
+  from {
+    stroke-dashoffset: 22;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes org-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.org-map-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.75rem;
+  margin-top: 0.45rem;
+}
+
+.org-foot-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.org-count {
+  margin: 0;
+  font-weight: 700;
+}
+
+.org-count span {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.org-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.85rem;
+  margin: 0.35rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org-legend li,
+.org-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.org-legend li {
+  font-size: 0.84rem;
+}
+
+.org-legend-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  flex: none;
+}
+
+.org-cat {
+  margin-left: 0.55rem;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.org-cards {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.org-card {
+  margin: 0;
+  padding: 0.7rem 0.9rem 0.85rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.org-card h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.org-card p {
+  margin: 0;
+}
+
+.org-card-now {
+  border-color: var(--text);
+}
+
+.org-key-label {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.org-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org-keys li {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.05rem 0.6rem;
+  background: var(--bg);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.org-card .note {
+  margin-top: 0.55rem;
+}
+
+@media (min-width: 1280px) {
+  .org-stage {
+    width: min(1240px, calc(100vw - 40px));
+    max-width: none;
+    margin-top: 0.75rem;
+    margin-left: calc((100% - min(1240px, 100vw - 40px)) / 2);
+    padding: 8px 12px 10px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .org-stage .org-top .org-timeline {
+    flex: 1;
+    padding: 0.2rem 0.15rem 0.3rem;
+  }
+
+  .org-stage .org-timeline-track {
+    min-width: 0;
+  }
+
+  .org-stage .org-year-num {
+    font-size: 0.68rem;
+  }
+
+  .org-stage .org-year-abbr {
+    font-size: 0.62rem;
+  }
+
+  .org-stage .org-year-dot {
+    width: 0.62rem;
+    height: 0.62rem;
+  }
+
+  .org-stage .org-year.is-current .org-year-dot {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  .org-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .org-map-col {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .org-stage .org-map {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 250px;
+    overflow: hidden;
+  }
+
+  .org-stage .org-map svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .org-stage .org-map-foot {
+    flex: none;
+    flex-wrap: nowrap;
+    margin-top: 6px;
+  }
+
+  .org-stage .org-count,
+  .org-stage .org-legend,
+  .org-stage .org-foot-note {
+    white-space: nowrap;
+  }
+
+  .org-stage .org-legend {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 0.15rem 0.4rem;
+    margin: 0;
+    font-size: 0.72rem;
+  }
+
+  .org-stage .org-foot-note {
+    flex: none;
+    overflow: visible;
+    font-size: 0.7rem;
+  }
+
+  .org-stage .step-copy {
+    margin-top: 0;
+  }
+
+  .org-stage .step-index {
+    font-size: 0.78rem;
+    line-height: 1.3;
+  }
+
+  .org-stage .step-title {
+    min-height: 0;
+    margin: 0.05rem 0 0.1rem;
+    font-size: 1.02rem;
+    line-height: 1.3;
+  }
+
+  .org-stage .step-copy .note {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .org-stage .org-cards {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .org-stage .org-card {
+    padding: 6px 8px 7px;
+  }
+
+  .org-stage .org-card h3 {
+    margin-bottom: 2px;
+    font-size: 0.72rem;
+  }
+
+  .org-stage .org-card p,
+  .org-stage .org-card .note {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .org-stage .org-key-label {
+    margin-top: 0.35rem;
+    font-size: 0.7rem;
+  }
+
+  .org-stage .org-keys {
+    gap: 4px;
+    margin-top: 0.2rem;
+  }
+
+  .org-stage .org-keys li {
+    padding: 0 0.45rem;
+    font-size: 0.7rem;
+    line-height: 1.45;
+  }
+
+  .org-stage .org-card .note {
+    margin-top: 0.3rem;
+  }
+
+  .org-stage .controller {
+    position: static;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: min(640px, 100%);
+    margin: 8px auto 0;
+  }
+
+  body:has(.org-stage) {
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .org-pulse,
+  .org-arc.is-hot,
+  .org-label {
+    animation: none;
+  }
+}
