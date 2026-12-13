@@ -6,6 +6,7 @@ export const SLUGS: readonly string[] = [
   "heapsort",
   "heapsort-by-height",
   "insertion-sort",
+  "mail-delivery-flow",
   "merge-sort",
   "merge-sort-by-height",
   "packet-bucket-relay",
