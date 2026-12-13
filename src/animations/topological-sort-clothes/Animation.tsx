@@ -64,16 +64,17 @@ export default function Animation() {
         root.style.height = "";
         return;
       }
-      const dock = document.querySelector(".topo-dock");
-      const dockH = dock?.getBoundingClientRect().height ?? 0;
+      const stepper = document.querySelector(".controller");
+      const bar = stepper?.getBoundingClientRect().height ?? 52;
+      const reserve = bar + 12 + 8;
       const top = root.getBoundingClientRect().top + window.scrollY;
-      root.style.height = `${Math.max(320, window.innerHeight - top - dockH)}px`;
+      root.style.height = `${Math.max(320, window.innerHeight - top - reserve)}px`;
     };
     fit();
     document.fonts?.ready.then(fit).catch(() => undefined);
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
-  }, [panel.step]);
+  }, []);
 
   useEffect(() => {
     const current = STEPS[panel.step];
@@ -210,8 +211,6 @@ export default function Animation() {
             <Callout lead="ポイント">{POINT}</Callout>
           </div>
         </div>
-      </div>
-      <div className="topo-dock">
         <p className="topo-caption" aria-live="polite">
           {phaseLabel(step.phase) === step.title ? null : (
             <>
@@ -220,20 +219,20 @@ export default function Animation() {
           )}
           <span className="topo-cap-title">{step.title}</span> <span className="topo-cap-note">{step.note}</span>
         </p>
-        <Stepper
-          step={panel.step}
-          count={panel.count}
-          titles={STEPS.map((item) => item.title)}
-          auto={panel.auto}
-          speed={panel.speed}
-          onPrev={panel.goPrev}
-          onNext={panel.goNext}
-          onReset={panel.reset}
-          onAuto={panel.setAuto}
-          onSelect={panel.setStep}
-          onSpeed={panel.setSpeed}
-        />
       </div>
+      <Stepper
+        step={panel.step}
+        count={panel.count}
+        titles={STEPS.map((item) => item.title)}
+        auto={panel.auto}
+        speed={panel.speed}
+        onPrev={panel.goPrev}
+        onNext={panel.goNext}
+        onReset={panel.reset}
+        onAuto={panel.setAuto}
+        onSelect={panel.setStep}
+        onSpeed={panel.setSpeed}
+      />
     </>
   );
 }

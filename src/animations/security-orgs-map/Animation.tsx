@@ -138,7 +138,7 @@ export default function Animation() {
 
   return (
     <>
-      <p>
+      <p className="org-intro">
         1947年のISOから2016年のOpen CSIRT Foundationまで、15の団体がいつ・どこで生まれたかを世界地図で追います。ピンと年表をクリックすると、その年へ直接飛べます。
       </p>
       <div className="player org-stage">
