@@ -2,6 +2,7 @@
 export const SLUGS: readonly string[] = [
   "bucket-sort",
   "bucket-sort-by-height",
+  "dijkstra-heap",
   "greedy-and-dp",
   "heapsort",
   "heapsort-by-height",
