@@ -6,6 +6,8 @@ export const SLUGS: readonly string[] = [
   "greedy-and-dp",
   "heapsort",
   "heapsort-by-height",
+  "https-certificate-issuance",
+  "https-tls13-encryption",
   "insertion-sort",
   "mail-delivery-flow",
   "merge-sort",
